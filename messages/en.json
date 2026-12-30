@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "home": {
+      "title": "Misha Mumladze, developer in Tbilisi",
+      "description": "I build Windows apps in Rust and websites in TypeScript, and I interpret between Georgian and English."
+    },
+    "work": {
+      "title": "Work",
+      "description": "Windows apps, websites and open source work by Misha Mumladze."
+    },
+    "about": {
+      "title": "About",
+      "description": "Where I have worked, what I have built and the tools I use."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Email, phone and GitHub for Misha Mumladze in Tbilisi, Georgia."
+    }
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "main": "Main menu",
+    "work": "Work",
+    "about": "About",
+    "contact": "Contact",
+    "language": "Language",
+    "untranslated": "Not translated yet"
+  },
+  "home": {
+    "lead": "I build Windows apps and websites in Tbilisi. I also interpret between Georgian and English, so I care about saying things clearly.",
+    "viewProjects": "View projects",
+    "stack": "What I mostly use",
+    "projects": "Projects",
+    "allProjects": "See all work",
+    "aboutTitle": "I kept other people's computers running before I wrote software for them",
+    "aboutText": "I looked after the websites, servers and office machines of a travel company, then repaired computers for a living. That is why my apps start fast, use little memory and tell you what went wrong.",
+    "aboutLink": "Read about my experience"
+  },
+  "monday": {
+    "note": "It's Monday in Tbilisi. The site is working under protest.",
+    "title": "(Not Responding)"
+  },
+  "project": {
+    "code": "Code",
+    "visit": "Visit site",
+    "download": "Download",
+    "changes": "My changes",
+    "stars": "Stars",
+    "forks": "Forks",
+    "year": "Year",
+    "role": "Role",
+    "builtWith": "Built with",
+    "why": "Why it exists",
+    "what": "What I built",
+    "goodToKnow": "Good to know",
+    "next": "Next project"
+  },
+  "projects": {
+    "oxet": {
+      "summary": "A light task manager for Windows. You can move, hide and bring back almost every part of it.",
+      "role": "Founder of Oxet, developer",
+      "why": "Windows Task Manager shows everyone the same screen. If you only care about CPU and GPU while you play, everything else is in the way. Oxet lets you keep the parts you use and remove the rest.",
+      "what": {
+        "a": "Customize mode. Press Ctrl+E, then drag, remove or bring back tabs, columns, buttons and graphs.",
+        "b": "Layouts. Save several setups and switch between them. A layout that shows less also collects less, so it is lighter on your PC.",
+        "c": "Your own commands. Put any program in the right-click menu, and see exactly what will run before you save it.",
+        "d": "Safe defaults. It asks before it ends something, and it never ends a process Windows needs."
+      },
+      "note": "Oxet is a public preview. With every part turned on it uses 28.1 MB of RAM, measured on a Ryzen 5 3400G. The downloads are not signed yet, so Windows SmartScreen may warn you.",
+      "shots": {
+        "a": "The Processes tab, with CPU, RAM, disk, network and GPU for every process",
+        "b": "Customize mode, where every part of the window can be dragged or removed",
+        "c": "The Performance tab, with graphs for the processor, memory, disks and graphics card"
+      }
+    },
+    "interpkit": {
+      "summary": "An offline desktop toolkit for interpreters: shift tracker, two-language scripts, live captions and call notes.",
+      "role": "Designer and developer",
+      "why": "An interpreter on a call needs shift codes, scripts in two languages and somewhere to write names down, all at once. I do that job, so I put everything in one window.",
+      "what": {
+        "a": "A shift tracker that copies shift and break codes in one click and keeps a log with times.",
+        "b": "A script library that keeps both languages of a script side by side, with search, categories and favorites.",
+        "c": "Windows 11 Live Captions inside the app, read by native Rust code.",
+        "d": "A scratchpad for names and callback numbers during a call."
+      },
+      "note": "Everything stays on your computer. There are no accounts and no network calls, and captions are never saved.",
+      "shots": {
+        "a": "The script library with categories and favorites",
+        "b": "One script open, with both languages next to each other",
+        "c": "Live captions shown inside InterpKit"
+      }
+    },
+    "qmax": {
+      "summary": "A real estate site for Tbilisi in five languages, with a dashboard where the agency manages its own listings.",
+      "role": "Designer and developer",
+      "why": "People from several countries look for homes in Tbilisi, and most of them do not read Georgian. The agency needed listings they could read and a way to update them without calling a developer.",
+      "what": {
+        "a": "Listings for sale and rent with filters, photo galleries, floor plans and maps.",
+        "b": "An admin dashboard for properties, photos, translations and messages.",
+        "c": "Five languages, with missing text translated automatically.",
+        "d": "Maps built on open data, so there is no map key to pay for."
+      },
+      "note": "The first version was written in PHP. I rebuilt it in Next.js later the same month.",
+      "shots": {
+        "a": "The home page, with a mountain village and buttons to buy, rent or sell"
+      }
+    },
+    "vertical": {
+      "summary": "A website for a company that installs and repairs elevators across Georgia, in Georgian, English and Russian.",
+      "role": "Designer and developer",
+      "why": "When an elevator stops, people want a phone number, not a brochure. The site explains what the company does and keeps the call button close.",
+      "what": {
+        "a": "Separate pages for installation, service, repair and spare parts.",
+        "b": "Georgian first, with English and Russian one click away.",
+        "c": "A contact form and call buttons that are easy to reach on a phone."
+      },
+      "note": "The translations come from a script I wrote that only sends missing text to DeepL. I use the same script on other sites, this one included.",
+      "shots": {
+        "a": "The home page in Georgian, with a call button over a photo of a lobby"
+      }
+    },
+    "isitdown": {
+      "summary": "One status board for 52 services developers depend on, so you can tell whether it's you or them.",
+      "role": "Designer and developer",
+      "why": "When a deploy fails, the first question is whether the problem is yours. The answer is usually spread over ten different status pages.",
+      "what": {
+        "a": "Reads public status pages and turns their different answers into one simple scale.",
+        "b": "Lets you pick the services in your own stack and ignore the rest.",
+        "c": "Keeps a timeline of incidents and sends alerts to webhooks.",
+        "d": "Updates the board live, without reloading the page."
+      },
+      "note": "It is not hosted anywhere yet. The code is on GitHub and runs on your own machine."
+    },
+    "winrust": {
+      "summary": "An open source Windows shell written in Rust. I redesigned its documentation in all seven languages.",
+      "role": "Contributor",
+      "why": "WinRust is a popular project by HuhDept, and its README is the first thing most people see. It had grown long and hard to scan.",
+      "what": {
+        "a": "A new README layout, brought to English and six translations.",
+        "b": "New screenshots and benchmark charts.",
+        "c": "A logo that adapts to light and dark themes."
+      },
+      "note": "The stars belong to HuhDept and everyone who works on WinRust. My two pull requests are merged."
+    }
+  },
+  "work": {
+    "title": "Work",
+    "lead": "Windows apps I use myself, websites for businesses in Georgia, and some open source.",
+    "smaller": "Smaller and older",
+    "small": {
+      "winrustWeb": "The holding page for winrust.dev: one static page with no scripts.",
+      "mmike": "My previous portfolio, a single page with a terminal hidden in it. The terminal moved here.",
+      "qmaxPhp": "The first QMAX Realty site, before I rebuilt it in Next.js."
+    }
+  },
+  "about": {
+    "title": "About",
+    "lead": "I'm Misha, a developer in Tbilisi, Georgia, and the founder of Oxet.",
+    "p1": "Lately I mostly write Rust. I like native Windows software that opens at once and stays out of the way, and Oxet Task Manager is where I'm putting that into practice.",
+    "p2": "I also build websites for businesses here, usually in more than one language. Interpreting for a living makes me picky about wording, and about interfaces that say one thing and mean another.",
+    "bioLabel": "My GitHub bio, in full:",
+    "experience": "Experience",
+    "now": "now",
+    "jobs": {
+      "clearsource": {
+        "role": "Interpreter",
+        "text": "I interpret live calls between Georgian and English. It is a lot like debugging: listen closely, and pass on exactly what was said."
+      },
+      "repair": {
+        "role": "Computer repair technician",
+        "place": "Tbilisi",
+        "text": "Hardware diagnosis, Windows installs and rescue jobs. I learned how machines fail, often at two in the morning."
+      },
+      "funtravel": {
+        "role": "Web developer and IT operations lead",
+        "text": "I built and ran the company's websites in React, Next.js and PHP. I also looked after the servers, the network and the computers for an office of more than 50 people. Keeping things online was my job."
+      }
+    },
+    "history": "How I got here",
+    "historyLead": "The public part, from my GitHub.",
+    "events": {
+      "github": "Opened my GitHub account.",
+      "qmax": "Launched QMAX Realty in PHP, then rebuilt it in Next.js.",
+      "vertical": "Built the Vertical Technology site and my previous portfolio.",
+      "interpkit": "Released InterpKit, a desktop app for interpreters.",
+      "oxet": "Started Oxet and released Oxet Task Manager. My first pull requests to WinRust were merged."
+    },
+    "skills": "Skills",
+    "skillsLead": "Grouped by what I use them for, with the projects where you can see them.",
+    "groups": {
+      "desktop": "Desktop",
+      "frontend": "Frontend",
+      "backend": "Backend and servers",
+      "tools": "Tools"
+    },
+    "principles": "How I work",
+    "rules": {
+      "a": "Every line of code is debt, so I write what is needed and stop.",
+      "b": "Frontend and servers are one job. You can't make a site fast from only one side.",
+      "c": "Done beats perfect. Ship it, measure it, fix it.",
+      "d": "Think about failure on day one, not on day 300."
+    },
+    "languages": "Languages I speak",
+    "spoken": {
+      "ka": "Native",
+      "en": "Fluent (C1)",
+      "ru": "Basic (A1)"
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "Email is the fastest way to reach me. I answer serious messages within 24 hours.",
+    "email": "Email",
+    "phone": "Phone",
+    "copy": "Copy email",
+    "copied": "Copied",
+    "copyFailed": "Couldn't copy. Select the address instead.",
+    "write": "Write an email",
+    "elsewhere": "Elsewhere",
+    "location": "Location",
+    "place": "Tbilisi, Georgia (UTC+4)",
+    "openTo": "What I'm open to",
+    "open": {
+      "a": "Freelance websites and web apps",
+      "b": "Windows desktop software",
+      "c": "Long-term roles, remote or in Tbilisi",
+      "d": "Georgian and English interpreting"
+    }
+  },
+  "footer": {
+    "title": "Have something in mind?",
+    "clock": "Tbilisi: {day}, {time}.",
+    "countdown": "Days until Monday: {n}.",
+    "isMonday": "Yes, it's Monday. Let's not talk about it.",
+    "terminal": "Open the terminal"
+  },
+  "notFound": {
+    "title": "This page is not responding",
+    "text": "It may have moved, or it never existed. You can end it and go back to the home page.",
+    "end": "End task",
+    "wait": "Wait for it",
+    "waiting": "Still nothing. It really doesn't exist."
+  },
+  "terminal": {
+    "title": "Terminal",
+    "close": "Close",
+    "input": "Type a command",
+    "welcome": "Type help to see what works here.",
+    "help": {
+      "whoami": "who this is",
+      "work": "list projects",
+      "open": "open a project, for example: open oxet",
+      "skills": "list skills",
+      "contact": "how to reach me",
+      "monday": "you don't want this",
+      "clear": "clear the screen",
+      "exit": "close the terminal",
+      "more": "There are a few more. Try things a Windows or Linux user would type."
+    },
+    "whoami": "Misha. Developer, interpreter, no friend of Mondays.",
+    "openWhat": "Open what? Type work to see the names.",
+    "opening": "Opening {name}.",
+    "monday": "Monday mode is on until you leave. I did warn you.",
+    "rain": "Look up.",
+    "light": "Light mode. Three seconds is plenty.",
+    "sudoHire": "Access granted. You have excellent taste.",
+    "sudo": "You are not in the sudoers file. This will be reported to nobody.",
+    "rm": "Nice try. This site is read-only.",
+    "taskkill": "Access is denied. Use Oxet Task Manager, it's nicer.",
+    "ls": "Try work instead.",
+    "unknown": "{cmd} is not a command here. Type help."
+  }
+}
