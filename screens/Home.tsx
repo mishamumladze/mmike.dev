@@ -2,10 +2,12 @@ import Link from "next/link";
 import { GitHubIcon } from "@/components/GitHubIcon";
 import { HeroName } from "@/components/HeroName";
 import { MondayNote } from "@/components/MondayNote";
+import { LastPush } from "@/components/Live";
 import { ProjectCard } from "@/components/ProjectParts";
 import { Jobs } from "@/components/Jobs";
-import { byId, person, stack } from "@/lib/data";
+import { byId, person, projects, stack } from "@/lib/data";
 import { getMessages, href, type Locale } from "@/lib/i18n";
+import { countsOf } from "@/lib/saved";
 
 export function Home({ locale }: { locale: Locale }) {
   const messages = getMessages(locale);
@@ -19,7 +21,7 @@ export function Home({ locale }: { locale: Locale }) {
         <p className="mt-8 max-w-[38rem] text-lg text-muted sm:text-xl">{home.lead}</p>
         <MondayNote text={monday.note} />
         <div className="mt-9 flex flex-wrap gap-3">
-          <Link href={href(locale, "/work")} className="button-main">
+          <Link href={href(locale, "/projects")} className="button-main">
             {home.viewProjects}
           </Link>
           <a href={person.github} className="button-quiet">
@@ -33,6 +35,7 @@ export function Home({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
+        <LastPush saved={Object.fromEntries(projects.map((p) => [p.repo, countsOf(p)]))} label={home.latest} locale={locale} />
       </section>
 
       <section className="shell" aria-labelledby="projects">
@@ -44,12 +47,12 @@ export function Home({ locale }: { locale: Locale }) {
           <ProjectCard project={byId("interpkit")} {...card} />
           <ProjectCard project={byId("qmax")} {...card} />
           <ProjectCard project={byId("vertical")} {...card} />
-          <div className="flex flex-col gap-12">
-            <ProjectCard project={byId("isitdown")} {...card} />
-            <ProjectCard project={byId("winrust")} {...card} />
-          </div>
+          <ProjectCard project={byId("isitdown")} {...card} />
         </div>
-        <Link href={href(locale, "/work")} className="button-quiet mt-16">
+        <div className="mt-24">
+          <ProjectCard project={byId("winrust")} wide {...card} />
+        </div>
+        <Link href={href(locale, "/projects")} className="button-quiet mt-16">
           {home.allProjects}
         </Link>
       </section>

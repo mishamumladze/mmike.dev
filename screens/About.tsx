@@ -73,7 +73,7 @@ export function About({ locale }: { locale: Locale }) {
                       {projects?.map((id, i) => (
                         <span key={id}>
                           {i > 0 && ", "}
-                          <Link href={href(locale, `/work/${byId(id).slug}`)} className="link">
+                          <Link href={href(locale, `/projects/${byId(id).slug}`)} className="link">
                             {byId(id).name}
                           </Link>
                         </span>

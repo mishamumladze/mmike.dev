@@ -5,10 +5,24 @@ export const person = {
   site: "https://mmike.dev",
   email: "misha.mumladze2007@gmail.com",
   phone: "+995 595 505 402",
+  user: "mishamumladze",
   github: "https://github.com/mishamumladze",
   oxet: "https://github.com/Oxet-Team",
   bio: "I hate monday's",
 };
+
+const digits = person.phone.replace(/\D/g, "");
+
+/** Every way to reach me. Discord has no public profile links, so that one can only be copied. */
+export const contacts = [
+  { id: "email", name: "Email", value: person.email, url: `mailto:${person.email}` },
+  { id: "whatsapp", name: "WhatsApp", value: person.phone, url: `https://wa.me/${digits}` },
+  { id: "telegram", name: "Telegram", value: "misha_mumladze", url: "https://t.me/misha_mumladze" },
+  { id: "discord", name: "Discord", value: "misha_mumladze", url: undefined },
+  { id: "linkedin", name: "LinkedIn", value: "misha-mumladze", url: "https://www.linkedin.com/in/misha-mumladze-a64035278/" },
+  { id: "phone", name: "Phone", value: person.phone, url: `tel:+${digits}` },
+] as const;
+export type ContactId = (typeof contacts)[number]["id"];
 
 export const stack = ["Rust", "TypeScript", "React", "Next.js", "Vue", "Tauri", "PHP"];
 
@@ -21,9 +35,11 @@ export type Project = {
   year: number;
   stack: string[];
   repo: string;
-  /** Used when GitHub can't be reached during a build. */
-  stars: number;
-  forks: number;
+  /** Show only this person's commits. */
+  author?: string;
+  hideCommits?: boolean;
+  /** Listed under "Smaller and older". */
+  small?: boolean;
   link?: { kind: "visit" | "download" | "changes"; url: string };
   shots: Shot[];
 };
@@ -38,8 +54,6 @@ export const projects: Project[] = [
     year: 2026,
     stack: ["Rust", "GPUI", "Windows API"],
     repo: "Oxet-Team/oxet-task-manager",
-    stars: 4,
-    forks: 0,
     link: { kind: "download", url: `${gh}Oxet-Team/oxet-task-manager/releases` },
     shots: [
       { file: "oxet-processes", width: 1304, height: 761 },
@@ -54,8 +68,6 @@ export const projects: Project[] = [
     year: 2026,
     stack: ["Tauri", "Rust", "Preact", "TypeScript", "Tailwind CSS"],
     repo: "mishamumladze/InterpKit",
-    stars: 1,
-    forks: 0,
     link: { kind: "download", url: `${gh}mishamumladze/InterpKit/releases/latest` },
     shots: [
       { file: "interpkit-scripts", width: 1000, height: 700 },
@@ -70,8 +82,6 @@ export const projects: Project[] = [
     year: 2026,
     stack: ["Next.js", "React", "TypeScript", "SQLite", "MapLibre"],
     repo: "mishamumladze/qmax-realty-nextjs",
-    stars: 0,
-    forks: 0,
     link: { kind: "visit", url: "https://qmax-realty.vercel.app" },
     shots: [{ file: "qmax-home", width: 960, height: 560 }],
   },
@@ -82,8 +92,6 @@ export const projects: Project[] = [
     year: 2026,
     stack: ["Nuxt", "Vue", "TypeScript", "Tailwind CSS"],
     repo: "mishamumladze/verticaltech",
-    stars: 0,
-    forks: 0,
     link: { kind: "visit", url: "https://verticaltech.vercel.app" },
     shots: [{ file: "vertical-home", width: 960, height: 560 }],
   },
@@ -94,9 +102,7 @@ export const projects: Project[] = [
     year: 2026,
     stack: ["Next.js", "TypeScript", "Prisma", "SQLite"],
     repo: "mishamumladze/isitdowndev",
-    stars: 0,
-    forks: 0,
-    shots: [],
+    shots: [{ file: "isitdown-board", width: 1280, height: 760 }],
   },
   {
     id: "winrust",
@@ -105,17 +111,43 @@ export const projects: Project[] = [
     year: 2026,
     stack: ["Markdown", "SVG", "Mermaid"],
     repo: "HuhDept/WinRust",
-    stars: 20817,
-    forks: 1271,
+    author: "mishamumladze",
     link: { kind: "changes", url: `${gh}HuhDept/WinRust/pulls?q=is%3Apr+author%3Amishamumladze` },
-    shots: [],
+    shots: [{ file: "winrust-desktop", width: 1280, height: 720 }],
   },
-];
-
-export const smallProjects: { id: keyof Messages["work"]["small"]; name: string; url: string; stack: string }[] = [
-  { id: "winrustWeb", name: "winrust.dev", url: `${gh}mishamumladze/winrust-web`, stack: "HTML, CSS, Cloudflare Workers" },
-  { id: "mmike", name: "mmike", url: `${gh}mishamumladze/mmike`, stack: "Nuxt, GSAP" },
-  { id: "qmaxPhp", name: "qmax-realty", url: `${gh}mishamumladze/qmax-realty`, stack: "PHP" },
+  {
+    id: "mmike",
+    slug: "mmike",
+    name: "mmike",
+    year: 2026,
+    stack: ["Nuxt", "Vue", "GSAP", "Tailwind CSS"],
+    repo: "mishamumladze/mmike",
+    link: { kind: "visit", url: "https://mmike.vercel.app" },
+    shots: [{ file: "mmike-home", width: 1280, height: 760 }],
+    small: true,
+  },
+  {
+    id: "winrustWeb",
+    slug: "winrust-web",
+    name: "winrust.dev",
+    year: 2026,
+    stack: ["HTML", "CSS", "Cloudflare Workers"],
+    repo: "mishamumladze/winrust-web",
+    link: { kind: "visit", url: "https://winrust.dev" },
+    shots: [{ file: "winrust-web", width: 1280, height: 760 }],
+    small: true,
+  },
+  {
+    id: "qmaxPhp",
+    slug: "qmax-realty-php",
+    name: "QMAX Realty (PHP)",
+    year: 2026,
+    stack: ["PHP", "Tailwind CSS", "JavaScript"],
+    repo: "mishamumladze/qmax-realty",
+    hideCommits: true,
+    shots: [],
+    small: true,
+  },
 ];
 
 export const jobs: { id: keyof Messages["about"]["jobs"]; place?: string; from: number; to?: number }[] = [

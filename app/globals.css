@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "./fonts.css";
 
-@theme {
+@theme inline {
   --font-sans: "FiraGO", "Segoe UI", system-ui, sans-serif;
   --font-mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
   --color-ink: var(--ink);
@@ -28,6 +28,12 @@
 :root[data-monday] {
   --accent: #a3a6ad;
   --on-accent: #15171c;
+}
+
+/* iddqd */
+:root[data-god] {
+  --accent: #ff5a45;
+  --on-accent: #1c0603;
 }
 
 /* The terminal's "light" command, for three seconds */
@@ -123,6 +129,86 @@
   transition: border-color 150ms;
   &:hover {
     border-color: var(--accent);
+  }
+}
+
+/* Terminal themes. Amber follows the site. */
+.terminal[data-theme="green"] {
+  --ink: #0c130d;
+  --raised: #142016;
+  --line: #2a4530;
+  --text: #a8e6b0;
+  --muted: #74a97d;
+  --accent: #5cf07c;
+  --on-accent: #06210c;
+}
+.terminal[data-theme="dos"] {
+  --ink: #0000a8;
+  --raised: #0000c4;
+  --line: #5c5cf0;
+  --text: #ffffff;
+  --muted: #c4c4f4;
+  --accent: #ffff54;
+  --on-accent: #0000a8;
+}
+.terminal[data-theme="paper"] {
+  color-scheme: light;
+  --ink: #ffffff;
+  --raised: #f1f2f4;
+  --line: #c9ccd3;
+  --text: #15171c;
+  --muted: #50545d;
+  --accent: #8a5500;
+  --on-accent: #ffffff;
+}
+.terminal[data-theme="gold"] {
+  --ink: #171204;
+  --raised: #241c08;
+  --line: #5e4b16;
+  --text: #ffe9a8;
+  --muted: #c9ae62;
+  --accent: #ffcc33;
+  --on-accent: #1f1700;
+}
+
+.toast {
+  animation: toast 200ms ease-out;
+}
+@keyframes toast {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+.drive {
+  animation: drive 4s linear both;
+}
+@keyframes drive {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(min(100vw, 58rem));
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --ink: #ffffff;
+    --raised: #ffffff;
+    --line: #bbbbbb;
+    --text: #000000;
+    --muted: #444444;
+    --accent: #000000;
+  }
+  header nav,
+  header [role="group"],
+  button,
+  .button-main,
+  .button-quiet {
+    display: none;
   }
 }
 

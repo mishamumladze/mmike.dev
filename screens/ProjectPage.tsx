@@ -1,8 +1,10 @@
 import Link from "next/link";
-import { Counts, ProjectLinks, Tags } from "@/components/ProjectParts";
+import { FromGitHub, PageCounts } from "@/components/Live";
+import { ProjectLinks, Tags } from "@/components/ProjectParts";
 import { Screenshot } from "@/components/Screenshot";
 import { projects, type Project } from "@/lib/data";
 import { getMessages, href, type Locale } from "@/lib/i18n";
+import { repoOf } from "@/lib/saved";
 
 export function ProjectPage({ locale, project }: { locale: Locale; project: Project }) {
   const messages = getMessages(locale);
@@ -54,7 +56,7 @@ export function ProjectPage({ locale, project }: { locale: Locale; project: Proj
               <Tags items={project.stack} />
             </dd>
           </div>
-          <Counts project={project} text={text} locale={locale} />
+          <PageCounts project={project} saved={repoOf(project)} text={text} locale={locale} />
         </dl>
       </div>
 
@@ -69,9 +71,11 @@ export function ProjectPage({ locale, project }: { locale: Locale; project: Proj
         </div>
       )}
 
+      <FromGitHub key={project.id} project={project} saved={repoOf(project)} text={text} locale={locale} />
+
       <nav aria-label={text.next} className="mt-24">
         <p className="text-muted">{text.next}</p>
-        <Link href={href(locale, `/work/${next.slug}`)} className="mt-2 inline-block text-3xl font-medium transition-colors hover:text-accent sm:text-4xl">
+        <Link href={href(locale, `/projects/${next.slug}`)} className="mt-2 inline-block text-3xl font-medium transition-colors hover:text-accent sm:text-4xl">
           {next.name}
         </Link>
       </nav>

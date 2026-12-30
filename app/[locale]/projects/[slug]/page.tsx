@@ -1,24 +1,24 @@
 import { notFound } from "next/navigation";
 import { bySlug, projects } from "@/lib/data";
-import { getMessages } from "@/lib/i18n";
+import { getMessages, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { ProjectPage } from "@/screens/ProjectPage";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }));
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ locale: string; slug: string }> };
 
 export async function generateMetadata({ params }: Props) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const project = bySlug(slug);
   if (!project) notFound();
-  return pageMetadata("en", `/work/${slug}`, project.name, getMessages("en").projects[project.id].summary);
+  return pageMetadata(locale as Locale, `/projects/${slug}`, project.name, getMessages(locale as Locale).projects[project.id].summary);
 }
 
 export default async function Page({ params }: Props) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const project = bySlug(slug);
   if (!project) notFound();
-  return <ProjectPage locale={"en"} project={project} />;
+  return <ProjectPage locale={locale as Locale} project={project} />;
 }

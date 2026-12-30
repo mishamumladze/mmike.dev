@@ -1,5 +1,5 @@
 import "@/app/globals.css";
-import { jobs, person, projects, skills } from "@/lib/data";
+import { contacts, jobs, person } from "@/lib/data";
 import { getMessages, isReady, languageName, locales, type Locale } from "@/lib/i18n";
 import { EasterEggs } from "./EasterEggs";
 import { Footer } from "./Footer";
@@ -17,7 +17,8 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
     jobTitle: "Developer",
     address: { "@type": "PostalAddress", addressLocality: "Tbilisi", addressCountry: "GE" },
     worksFor: jobs[0].place,
-    sameAs: [person.github, person.oxet],
+    telephone: person.phone,
+    sameAs: [person.github, person.oxet, contacts.find((c) => c.id === "linkedin")!.url],
   };
 
   return (
@@ -35,17 +36,7 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
           {children}
         </main>
         <Footer locale={locale} messages={messages} />
-        <EasterEggs
-          mail={person.email}
-          base={locale === "en" ? "" : `/${locale}`}
-          mondayTitle={messages.monday.title}
-          context={{
-            text: messages.terminal,
-            projects: projects.map(({ id, name, slug }) => ({ id, name, slug })),
-            skills: skills.map((s) => `${messages.about.groups[s.group]}: ${s.items.map((i) => i.name).join(", ")}`),
-            contact: [person.email, person.phone, person.github],
-          }}
-        />
+        <EasterEggs locale={locale} email={person.email} monday={messages.monday} eggs={messages.eggs} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured) }} />
       </body>
     </html>

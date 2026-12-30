@@ -10,7 +10,7 @@ export function Header({ locale, text, languages }: { locale: Locale; text: Mess
   const pathname = usePathname() ?? "/";
   const path = locale === "en" ? pathname : pathname.replace(`/${locale}`, "") || "/";
   const links = [
-    { path: "/work", label: text.work },
+    { path: "/projects", label: text.projects },
     { path: "/about", label: text.about },
     { path: "/contact", label: text.contact },
   ];

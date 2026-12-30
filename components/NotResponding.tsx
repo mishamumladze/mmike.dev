@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { found } from "@/lib/eggs";
 import { href, isLocale, type Locale, type Messages } from "@/lib/i18n";
+import { EggToast } from "./EggToast";
 
-export function NotResponding({ texts }: { texts: Record<Locale, Messages["notFound"]> }) {
+export function NotResponding({ texts, eggs }: { texts: Record<Locale, Messages["notFound"]>; eggs: Record<Locale, Messages["eggs"]> }) {
   const [locale, setLocale] = useState<Locale>("en");
   const [waited, setWaited] = useState(false);
   const text = texts[locale];
@@ -16,6 +18,11 @@ export function NotResponding({ texts }: { texts: Record<Locale, Messages["notFo
       document.documentElement.lang = first;
     }
   }, []);
+
+  function wait() {
+    setWaited(true);
+    found("lost");
+  }
 
   return (
     <main className="grid min-h-dvh place-items-center p-5">
@@ -30,12 +37,13 @@ export function NotResponding({ texts }: { texts: Record<Locale, Messages["notFo
             <a href={href(locale, "/")} className="button-main">
               {text.end}
             </a>
-            <button type="button" onClick={() => setWaited(true)} className="button-quiet">
+            <button type="button" onClick={wait} className="button-quiet">
               {text.wait}
             </button>
           </div>
         </div>
       </div>
+      <EggToast text={eggs[locale]} />
     </main>
   );
 }

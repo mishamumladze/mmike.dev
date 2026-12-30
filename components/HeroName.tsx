@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { hatch } from "@/lib/eggs";
+import { found, send } from "@/lib/eggs";
 
 /** Five quick taps do what the Konami code does, for people without arrow keys. */
 export function HeroName({ name }: { name: string }) {
@@ -12,7 +12,8 @@ export function HeroName({ name }: { name: string }) {
     taps.current = [...taps.current.filter((t) => now - t < 2000), now];
     if (taps.current.length >= 5) {
       taps.current = [];
-      hatch("rain");
+      found("rain");
+      send("rain");
     }
   }
 

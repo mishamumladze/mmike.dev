@@ -1,0 +1,13 @@
+/* WHO */
+Misha Mumladze, Tbilisi, Georgia
+misha.mumladze2007@gmail.com
+
+/* WITH */
+Next.js, React, Tailwind CSS, FiraGO, Lucide, Bootstrap Icons
+pnpm. Never npm.
+
+/* NOT ON */
+Mondays
+
+/* ALSO */
+Press ` on any page.

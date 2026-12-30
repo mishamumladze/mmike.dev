@@ -1,0 +1,393 @@
+{
+  "Oxet-Team/oxet-task-manager": {
+    "stars": 4,
+    "forks": 0,
+    "pushed": "2026-12-30T20:29:05Z",
+    "languages": [
+      [
+        "Rust",
+        99
+      ]
+    ],
+    "release": {
+      "version": "v0.3.7",
+      "date": "2026-12-29T20:21:49Z",
+      "url": "https://github.com/Oxet-Team/oxet-task-manager/releases/tag/v0.3.7",
+      "downloads": 91,
+      "notes": [
+        "16 colors for each theme: window, tabs, tables, menus, lines, texts, accent, selected row, high usage, status, and the graphs of CPU, RAM, disks, network and GPU.",
+        "Live preview: drag in the picker or type a code such as #e05a2b. All of Oxet shows it at once. Enter keeps it, and Esc goes back.",
+        "The rest follows: change only the window and the accent, and tabs, menus, lines and buttons match them. A bright window gets dark texts, also in the dark theme.",
+        "Warnings: Oxet tells you when a text or graph gets hard to read. The list of colors always keeps its usual colors, so you can find the way back."
+      ]
+    },
+    "commits": [
+      {
+        "title": "chore: version 0.3.7",
+        "date": "2026-12-29T19:51:20Z",
+        "url": "https://github.com/Oxet-Team/oxet-task-manager/commit/b6e6d89fd19e1eb161f88905a7dd7e1c29c0300e"
+      },
+      {
+        "title": "feat(ui): choose Oxet's own colors in Settings",
+        "date": "2026-12-29T19:25:55Z",
+        "url": "https://github.com/Oxet-Team/oxet-task-manager/commit/4f4021b760d81e7796507f4149c5c27ae89b531f"
+      },
+      {
+        "title": "chore: version 0.3.6",
+        "date": "2026-12-29T18:08:05Z",
+        "url": "https://github.com/Oxet-Team/oxet-task-manager/commit/ab9b89354fc2c5c31dce41d09992b17e45ac7e67"
+      },
+      {
+        "title": "feat(ui): use an action on a program typed beside it",
+        "date": "2026-12-29T17:44:02Z",
+        "url": "https://github.com/Oxet-Team/oxet-task-manager/commit/983a744e4dc96e47a8423f87da1a268028d4198f"
+      },
+      {
+        "title": "feat(ui): add a Command center",
+        "date": "2026-12-29T15:51:25Z",
+        "url": "https://github.com/Oxet-Team/oxet-task-manager/commit/5284815b01e8a711c18a11c55921b9664c06539a"
+      }
+    ]
+  },
+  "mishamumladze/InterpKit": {
+    "stars": 1,
+    "forks": 0,
+    "pushed": "2026-12-30T21:51:21Z",
+    "languages": [
+      [
+        "TypeScript",
+        76
+      ],
+      [
+        "CSS",
+        13
+      ],
+      [
+        "Rust",
+        10
+      ]
+    ],
+    "release": {
+      "version": "v0.4.0",
+      "date": "2026-11-25T17:19:44Z",
+      "url": "https://github.com/mishamumladze/InterpKit/releases/tag/v0.4.0",
+      "downloads": 46,
+      "notes": [
+        "Replaced the Python capture service with a native Rust Windows UI Automation poller.",
+        "No Python, no sidecar, no localhost WebSocket, and no extra process.",
+        "Start and stop capture from the Captions tab. The transcript is delivered through Tauri events.",
+        "Keeps the selection-safe transcript rendering: updates defer while dragging, and selections are preserved."
+      ]
+    },
+    "commits": [
+      {
+        "title": "Add Call Notes page with shortcuts, autosave and history",
+        "date": "2026-12-30T21:51:19Z",
+        "url": "https://github.com/mishamumladze/InterpKit/commit/0b7a9f5c515b3ee17d38561fcf2d4621490cc4cb"
+      },
+      {
+        "title": "Replace Python caption capture with native Rust UI Automation",
+        "date": "2026-11-25T17:12:28Z",
+        "url": "https://github.com/mishamumladze/InterpKit/commit/ea0a2060162e474ad2f818915972cd3a654f5adc"
+      },
+      {
+        "title": "Bump version to 0.3.1",
+        "date": "2026-11-25T16:15:08Z",
+        "url": "https://github.com/mishamumladze/InterpKit/commit/4305381da2eb7f26e788b9cc91689ae5270b26e8"
+      },
+      {
+        "title": "Preserve transcript selection while captions update",
+        "date": "2026-11-25T16:15:07Z",
+        "url": "https://github.com/mishamumladze/InterpKit/commit/5c297711d8a8fd4aa52be6b29229583afb924f75"
+      },
+      {
+        "title": "Add live captions tab with Windows Live Captions integration",
+        "date": "2026-11-25T15:18:18Z",
+        "url": "https://github.com/mishamumladze/InterpKit/commit/f916d26bcf8bddd89c81c9b404f1fb1f16a70ae3"
+      }
+    ]
+  },
+  "mishamumladze/qmax-realty-nextjs": {
+    "stars": 0,
+    "forks": 0,
+    "pushed": "2026-12-30T21:51:32Z",
+    "languages": [
+      [
+        "TypeScript",
+        98
+      ],
+      [
+        "JavaScript",
+        1
+      ],
+      [
+        "SCSS",
+        1
+      ]
+    ],
+    "release": null,
+    "commits": [
+      {
+        "title": "Rework page layouts with shared Hero and Section components",
+        "date": "2026-12-30T21:51:29Z",
+        "url": "https://github.com/mishamumladze/qmax-realty-nextjs/commit/7b1c7fb8ffd4705616ea532b27be351e1275ffac"
+      },
+      {
+        "title": "removed extra branding and unneeded bubbles in the socials page",
+        "date": "2026-10-31T13:49:08Z",
+        "url": "https://github.com/mishamumladze/qmax-realty-nextjs/commit/d4aaa871c4d9bd86606a2b6be50b6d89006422ad"
+      },
+      {
+        "title": "added docs to the home page hero",
+        "date": "2026-10-21T15:12:10Z",
+        "url": "https://github.com/mishamumladze/qmax-realty-nextjs/commit/63555e7f7b0b8545000356753b3a12c7b051a81b"
+      },
+      {
+        "title": "added documents page",
+        "date": "2026-10-21T15:00:16Z",
+        "url": "https://github.com/mishamumladze/qmax-realty-nextjs/commit/e8263b52902d35e1a1508e2264a32dbaecda39a9"
+      },
+      {
+        "title": "fixed sqlite",
+        "date": "2026-10-21T14:30:56Z",
+        "url": "https://github.com/mishamumladze/qmax-realty-nextjs/commit/6b255af7b6d8ee86781ae0e4306bd824675007bb"
+      }
+    ]
+  },
+  "mishamumladze/verticaltech": {
+    "stars": 0,
+    "forks": 0,
+    "pushed": "2026-09-27T14:26:53Z",
+    "languages": [
+      [
+        "Vue",
+        93
+      ],
+      [
+        "CSS",
+        4
+      ],
+      [
+        "TypeScript",
+        3
+      ]
+    ],
+    "release": null,
+    "commits": [
+      {
+        "title": "Fix .gitignore and untrack excluded files",
+        "date": "2026-09-27T14:25:12Z",
+        "url": "https://github.com/mishamumladze/verticaltech/commit/e6ff11eb17d945b2f0bd7d34cedf2c5321ca895e"
+      },
+      {
+        "title": "fixed and modified the trust strip",
+        "date": "2026-09-27T01:11:18Z",
+        "url": "https://github.com/mishamumladze/verticaltech/commit/7f5064dc28f96f5be0adf19b9f0d93b136ddea13"
+      },
+      {
+        "title": "fixed and modified the trust strip",
+        "date": "2026-09-27T01:11:00Z",
+        "url": "https://github.com/mishamumladze/verticaltech/commit/5b295a6eb52751907b27c5074f690c3e66e0e296"
+      },
+      {
+        "title": "fixed logos",
+        "date": "2026-09-27T00:53:14Z",
+        "url": "https://github.com/mishamumladze/verticaltech/commit/d0e588f3d96742118af0d2b557ec492c26c04d8a"
+      },
+      {
+        "title": "optimized images",
+        "date": "2026-09-27T00:45:13Z",
+        "url": "https://github.com/mishamumladze/verticaltech/commit/b2c4f40b32a00dda31b032031ba2dfaad403f2e9"
+      }
+    ]
+  },
+  "mishamumladze/isitdowndev": {
+    "stars": 0,
+    "forks": 0,
+    "pushed": "2026-10-01T11:02:40Z",
+    "languages": [
+      [
+        "TypeScript",
+        98
+      ],
+      [
+        "CSS",
+        1
+      ],
+      [
+        "JavaScript",
+        1
+      ]
+    ],
+    "release": null,
+    "commits": [
+      {
+        "title": "first commit",
+        "date": "2026-10-01T11:02:38Z",
+        "url": "https://github.com/mishamumladze/isitdowndev/commit/2450158047f37482f4d56f4d03be1fecda8765a2"
+      }
+    ]
+  },
+  "HuhDept/WinRust": {
+    "stars": 20889,
+    "forks": 1276,
+    "pushed": "2026-12-30T22:16:05Z",
+    "languages": [
+      [
+        "Rust",
+        98
+      ],
+      [
+        "JavaScript",
+        1
+      ]
+    ],
+    "release": {
+      "version": "v0.9.1",
+      "date": "2026-12-29T19:33:22Z",
+      "url": "https://github.com/HuhDept/WinRust/releases/tag/v0.9.1",
+      "downloads": 1995466,
+      "notes": [
+        "Programs started from the bar can open themselves again. This broke Steam, Firefox-based browsers and likely other programs.",
+        "\"Run as administrator\" from the bar now always asks UAC.",
+        "Files of the user are written with the user's rights, not the administrator's. Files from downloaded archives keep the \"from the internet\" mark.",
+        "Uninstall, rollback and ZIP cache cleanup preserve your documents and unrelated files. Plugin uninstallation and shell recovery are hardened."
+      ]
+    },
+    "commits": [
+      {
+        "title": "docs: use adaptive WinRust logo (#1056)",
+        "date": "2026-12-19T22:35:19Z",
+        "url": "https://github.com/HuhDept/WinRust/commit/5d6e25e538c550a987548b41baf5ef8b4ca154f4"
+      },
+      {
+        "title": "docs: redesign README across all languages (#1029)",
+        "date": "2026-12-19T18:13:14Z",
+        "url": "https://github.com/HuhDept/WinRust/commit/acc18f11deac081210e7b1a64512e601b33a19f7"
+      }
+    ]
+  },
+  "mishamumladze/mmike": {
+    "stars": 0,
+    "forks": 0,
+    "pushed": "2026-10-06T17:54:22Z",
+    "languages": [
+      [
+        "Vue",
+        89
+      ],
+      [
+        "CSS",
+        8
+      ],
+      [
+        "TypeScript",
+        3
+      ]
+    ],
+    "release": null,
+    "commits": [
+      {
+        "title": "Fixed some issues",
+        "date": "2026-10-06T17:54:11Z",
+        "url": "https://github.com/mishamumladze/mmike/commit/170b0639264ddcf250ca7cb72de70809e1a6c2cb"
+      },
+      {
+        "title": "I have no idea what pnpm did",
+        "date": "2026-10-03T21:43:02Z",
+        "url": "https://github.com/mishamumladze/mmike/commit/dd2e2e2873027e8f84e1e83593d4365602c7c381"
+      },
+      {
+        "title": "The hire me button in the header now GOES CRAZY!! (header.vue)",
+        "date": "2026-09-29T20:02:12Z",
+        "url": "https://github.com/mishamumladze/mmike/commit/7ed0a29a7ddf486b483df134996f3add6994a0d7"
+      },
+      {
+        "title": "fixed minor history errors",
+        "date": "2026-09-28T20:36:19Z",
+        "url": "https://github.com/mishamumladze/mmike/commit/e176c8671e8f7b5818b1a1404612633da13c59d0"
+      },
+      {
+        "title": "updated timings",
+        "date": "2026-09-28T15:35:35Z",
+        "url": "https://github.com/mishamumladze/mmike/commit/c19eee41d4f3211d89715b034bac634a8f7d52a0"
+      }
+    ]
+  },
+  "mishamumladze/winrust-web": {
+    "stars": 4,
+    "forks": 0,
+    "pushed": "2026-12-20T18:10:25Z",
+    "languages": [
+      [
+        "CSS",
+        43
+      ],
+      [
+        "HTML",
+        35
+      ],
+      [
+        "JavaScript",
+        20
+      ],
+      [
+        "TypeScript",
+        2
+      ]
+    ],
+    "release": null,
+    "commits": [
+      {
+        "title": "fix: allow Cloudflare Insights beacon in CSP",
+        "date": "2026-12-20T18:10:24Z",
+        "url": "https://github.com/mishamumladze/winrust-web/commit/0017d83ec907f7e81a13ec4818e765805d796ba2"
+      },
+      {
+        "title": "feat: replace WinRust site with clean-slate coming soon page",
+        "date": "2026-12-20T18:09:16Z",
+        "url": "https://github.com/mishamumladze/winrust-web/commit/4b9c805a977449aa1e7271e04af0a0f82b92bcd0"
+      },
+      {
+        "title": "feat: show Rust Search capture on hover and tidy maintainers",
+        "date": "2026-12-19T23:14:05Z",
+        "url": "https://github.com/mishamumladze/winrust-web/commit/775e84a6f8003c0388473696bb584abe821d4afa"
+      },
+      {
+        "title": "feat: refresh website screenshots",
+        "date": "2026-12-19T22:57:24Z",
+        "url": "https://github.com/mishamumladze/winrust-web/commit/41a72b27ee346c4b6ed4f3085355f4bb428ff877"
+      },
+      {
+        "title": "fix: list theguy000 as a maintainer",
+        "date": "2026-12-19T22:45:07Z",
+        "url": "https://github.com/mishamumladze/winrust-web/commit/f36872a9272ad5af0b8a02c6d24b7bcdd3c916cf"
+      }
+    ]
+  },
+  "mishamumladze/qmax-realty": {
+    "stars": 0,
+    "forks": 0,
+    "pushed": "2026-08-03T19:56:00Z",
+    "languages": [
+      [
+        "PHP",
+        74
+      ],
+      [
+        "CSS",
+        16
+      ],
+      [
+        "JavaScript",
+        8
+      ],
+      [
+        "SCSS",
+        1
+      ]
+    ],
+    "release": null,
+    "commits": []
+  }
+}

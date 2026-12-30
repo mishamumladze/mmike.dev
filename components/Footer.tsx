@@ -1,9 +1,13 @@
-import { person } from "@/lib/data";
+import { contacts, person } from "@/lib/data";
 import type { Locale, Messages } from "@/lib/i18n";
+import { fill } from "@/lib/text";
+import { BrandIcon } from "./BrandIcon";
 import { Clock } from "./Clock";
-import { CopyEmail } from "./CopyEmail";
+import { CopyButton } from "./CopyButton";
 import { GitHubIcon } from "./GitHubIcon";
 import { TerminalButton } from "./TerminalButton";
+
+const box = "grid size-11 place-items-center rounded-md text-muted transition-colors hover:text-accent";
 
 export function Footer({ locale, messages }: { locale: Locale; messages: Messages }) {
   const { contact, footer } = messages;
@@ -17,24 +21,25 @@ export function Footer({ locale, messages }: { locale: Locale; messages: Message
               {person.email}
             </a>
           </p>
-          <CopyEmail email={person.email} text={contact} />
+          <CopyButton value={person.email} label={contact.copy} text={contact} />
         </div>
-        <ul className="flex flex-wrap gap-x-7">
+        <ul className="-mx-3 flex flex-wrap">
           <li>
-            <a href={person.github} className="link inline-flex min-h-11 items-center gap-2">
-              <GitHubIcon /> GitHub
+            <a href={person.github} aria-label="GitHub" title="GitHub" className={box}>
+              <GitHubIcon size={20} />
             </a>
           </li>
-          <li>
-            <a href={person.oxet} className="link inline-flex min-h-11 items-center">
-              Oxet
-            </a>
-          </li>
-          <li>
-            <a href={`tel:${person.phone.replaceAll(" ", "")}`} className="link inline-flex min-h-11 items-center">
-              {person.phone}
-            </a>
-          </li>
+          {contacts.map(({ id, name, value, url }) => (
+            <li key={id}>
+              {url ? (
+                <a href={url} aria-label={`${name}: ${value}`} title={name} className={box}>
+                  <BrandIcon id={id} size={20} />
+                </a>
+              ) : (
+                <CopyButton value={value} label={fill(contact.copyThis, { name })} text={contact} icon={<BrandIcon id={id} size={20} />} compact />
+              )}
+            </li>
+          ))}
         </ul>
       </div>
       <div className="shell flex items-center justify-between gap-4 pb-6 text-sm text-muted">

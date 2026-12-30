@@ -4,9 +4,9 @@
       "title": "Misha Mumladze, developer in Tbilisi",
       "description": "I build Windows apps in Rust and websites in TypeScript, and I interpret between Georgian and English."
     },
-    "work": {
-      "title": "Work",
-      "description": "Windows apps, websites and open source work by Misha Mumladze."
+    "projects": {
+      "title": "Projects",
+      "description": "Windows apps, websites and open source projects by Misha Mumladze."
     },
     "about": {
       "title": "About",
@@ -14,13 +14,13 @@
     },
     "contact": {
       "title": "Contact",
-      "description": "Email, phone and GitHub for Misha Mumladze in Tbilisi, Georgia."
+      "description": "Email, WhatsApp, Telegram, Discord, LinkedIn and phone for Misha Mumladze in Tbilisi, Georgia."
     }
   },
   "nav": {
     "skip": "Skip to content",
     "main": "Main menu",
-    "work": "Work",
+    "projects": "Projects",
     "about": "About",
     "contact": "Contact",
     "language": "Language",
@@ -31,10 +31,11 @@
     "viewProjects": "View projects",
     "stack": "What I mostly use",
     "projects": "Projects",
-    "allProjects": "See all work",
+    "allProjects": "See all projects",
     "aboutTitle": "I kept other people's computers running before I wrote software for them",
     "aboutText": "I looked after the websites, servers and office machines of a travel company, then repaired computers for a living. That is why my apps start fast, use little memory and tell you what went wrong.",
-    "aboutLink": "Read about my experience"
+    "aboutLink": "Read about my experience",
+    "latest": "Last worked on"
   },
   "monday": {
     "note": "It's Monday in Tbilisi. The site is working under protest.",
@@ -53,7 +54,15 @@
     "why": "Why it exists",
     "what": "What I built",
     "goodToKnow": "Good to know",
-    "next": "Next project"
+    "next": "Next project",
+    "live": "Live from GitHub",
+    "release": "Latest release",
+    "downloads": "Downloads: {n}",
+    "notes": "What's new",
+    "commits": "Latest changes",
+    "myCommits": "My latest changes",
+    "languages": "Languages in the code",
+    "more": "More on GitHub"
   },
   "projects": {
     "oxet": {
@@ -129,7 +138,10 @@
         "c": "Keeps a timeline of incidents and sends alerts to webhooks.",
         "d": "Updates the board live, without reloading the page."
       },
-      "note": "It is not hosted anywhere yet. The code is on GitHub and runs on your own machine."
+      "note": "It is not hosted anywhere yet. The code is on GitHub and runs on your own machine.",
+      "shots": {
+        "a": "The status board with the services it watches"
+      }
     },
     "winrust": {
       "summary": "An open source Windows shell written in Rust. I redesigned its documentation in all seven languages.",
@@ -140,18 +152,55 @@
         "b": "New screenshots and benchmark charts.",
         "c": "A logo that adapts to light and dark themes."
       },
-      "note": "The stars belong to HuhDept and everyone who works on WinRust. My two pull requests are merged."
+      "note": "The stars belong to HuhDept and everyone who works on WinRust. My two pull requests are merged.",
+      "shots": {
+        "a": "WinRust with its own taskbar, file manager and settings"
+      }
+    },
+    "mmike": {
+      "summary": "My previous portfolio, a single page with a terminal hidden in it.",
+      "role": "Designer and developer",
+      "why": "I wanted a portfolio that felt like a running system, with a boot screen, a status bar and a live log instead of an about page.",
+      "what": {
+        "a": "A boot sequence, a ticker and scroll animations made with GSAP.",
+        "b": "A hidden terminal that answers commands.",
+        "c": "A hire me button that goes a little crazy when you point at it."
+      },
+      "note": "This site replaced it. The terminal moved here and learned a lot more tricks.",
+      "shots": {
+        "a": "The hero of the old portfolio, with the words Systems that move"
+      }
+    },
+    "winrustWeb": {
+      "summary": "The holding page for winrust.dev: one static page with no scripts.",
+      "role": "Designer and developer",
+      "why": "The previous site was retired before the new one was ready. The address still needed something worth looking at.",
+      "what": {
+        "a": "One page in plain HTML and CSS, without a build step or outside files.",
+        "b": "Light and dark themes, and a matching 404 page.",
+        "c": "Strict security headers and hosting on Cloudflare Workers."
+      },
+      "note": "It took less code than most cookie banners. A new site will replace it one day.",
+      "shots": {
+        "a": "The holding page, with the words A clean slate"
+      }
+    },
+    "qmaxPhp": {
+      "summary": "The first QMAX Realty site, in plain PHP, before I rebuilt it in Next.js.",
+      "role": "Designer and developer",
+      "why": "The agency needed listings online quickly. PHP runs on almost any hosting, so that is where it started.",
+      "what": {
+        "a": "Property search with filters for type, city, rooms and price.",
+        "b": "Detail pages with galleries, floor plans and a contact card.",
+        "c": "Page transitions without a JavaScript framework."
+      },
+      "note": "The whole catalogue lived in one PHP file. That is why the next version got a database and a dashboard."
     }
   },
-  "work": {
-    "title": "Work",
+  "projectList": {
+    "title": "Projects",
     "lead": "Windows apps I use myself, websites for businesses in Georgia, and some open source.",
-    "smaller": "Smaller and older",
-    "small": {
-      "winrustWeb": "The holding page for winrust.dev: one static page with no scripts.",
-      "mmike": "My previous portfolio, a single page with a terminal hidden in it. The terminal moved here.",
-      "qmaxPhp": "The first QMAX Realty site, before I rebuilt it in Next.js."
-    }
+    "smaller": "Smaller and older"
   },
   "about": {
     "title": "About",
@@ -209,12 +258,10 @@
   },
   "contact": {
     "title": "Contact",
-    "lead": "Email is the fastest way to reach me. I answer serious messages within 24 hours.",
-    "email": "Email",
-    "phone": "Phone",
+    "lead": "Write to me wherever you like. I answer serious messages within 24 hours.",
     "copy": "Copy email",
     "copied": "Copied",
-    "copyFailed": "Couldn't copy. Select the address instead.",
+    "copyFailed": "Couldn't copy. Select the text instead.",
     "write": "Write an email",
     "elsewhere": "Elsewhere",
     "location": "Location",
@@ -225,14 +272,19 @@
       "b": "Windows desktop software",
       "c": "Long-term roles, remote or in Tbilisi",
       "d": "Georgian and English interpreting"
-    }
+    },
+    "copyThis": "Copy {name}",
+    "channels": "Where to find me",
+    "discordHint": "Copy the name and add me on Discord"
   },
   "footer": {
     "title": "Have something in mind?",
     "clock": "Tbilisi: {day}, {time}.",
     "countdown": "Days until Monday: {n}.",
     "isMonday": "Yes, it's Monday. Let's not talk about it.",
-    "terminal": "Open the terminal"
+    "terminal": "Open the terminal",
+    "late": "It's {time} in Tbilisi. I should be asleep.",
+    "newYear": "Happy New Year from Tbilisi!"
   },
   "notFound": {
     "title": "This page is not responding",
@@ -244,30 +296,181 @@
   "terminal": {
     "title": "Terminal",
     "close": "Close",
+    "bigger": "Make bigger",
+    "smaller": "Make smaller",
     "input": "Type a command",
-    "welcome": "Type help to see what works here.",
+    "welcome": "mmike.dev terminal. Type help to see what works here, or try the buttons below.",
+    "back": "Welcome back. You have found {n} of {total} easter eggs.",
     "help": {
-      "whoami": "who this is",
-      "work": "list projects",
-      "open": "open a project, for example: open oxet",
-      "skills": "list skills",
+      "help": "show this list",
+      "projects": "list projects",
+      "open": "open a project or page, for example: open oxet",
+      "about": "who I am",
+      "skills": "what I work with",
       "contact": "how to reach me",
-      "monday": "you don't want this",
+      "ls": "look around. There are files here",
+      "cat": "read a file, for example: cat about.txt",
+      "cd": "move to another folder",
+      "git": "see what I changed lately: git log",
+      "neofetch": "facts about this machine",
+      "pnpm": "install things: pnpm search",
+      "theme": "change the colors of this window",
+      "eggs": "easter eggs you have found",
       "clear": "clear the screen",
       "exit": "close the terminal",
-      "more": "There are a few more. Try things a Windows or Linux user would type."
+      "more": "Tab completes, the up arrow repeats. Not everything is on this list."
     },
-    "whoami": "Misha. Developer, interpreter, no friend of Mondays.",
-    "openWhat": "Open what? Type work to see the names.",
+    "whoami": "guest. You can look around, but please don't touch the servers.",
+    "openWhat": "Open what? Type projects to see the names.",
     "opening": "Opening {name}.",
-    "monday": "Monday mode is on until you leave. I did warn you.",
+    "noFile": "{name}: there is no such file.",
+    "noFolder": "{name}: there is no such folder.",
+    "isFolder": "{name} is a folder. Try ls {name}.",
+    "isFile": "{name} is a file. Try cat {name}.",
+    "catWhat": "Read what? Type ls to see the files.",
+    "outside": "That's outside the guest folder. Nothing to see there but Mondays.",
+    "secrets": {
+      "todo": "1. Finish the portfolio. 2. Sleep. 3. See 1.",
+      "monday": "09:00 Monday started. 09:01 Monday is not responding. 09:02 Waiting for Monday to end.",
+      "passwords": "Did you really expect that to work? Respect for trying."
+    },
+    "pnpm": {
+      "usage": "Try pnpm search, pnpm add, pnpm remove or pnpm list.",
+      "available": "You can install these:",
+      "addWhat": "Add what? Type pnpm search to see what there is.",
+      "unknown": "{name} is not in this very small registry. Type pnpm search.",
+      "already": "{name} is already installed. Type {name} to start it.",
+      "installed": "Installed. Type {name} to start it.",
+      "failed": "The download of {name} stopped. Check your connection and try again.",
+      "removed": "Removed {name}.",
+      "missing": "{name} is not installed.",
+      "needs": "{name} is not installed. Type pnpm add {name}.",
+      "site": "This site is made with:",
+      "yours": "You installed:",
+      "npm": "npm? Not in this house. Use pnpm.",
+      "other": "Close enough. I'll use pnpm for that."
+    },
+    "packages": {
+      "doom": "The 1993 original. Yes, really.",
+      "snake": "Eat the Georgian alphabet, all 33 letters in order",
+      "marshrutka": "Tbilisi public transport, simulated",
+      "cowsay": "A cow with opinions"
+    },
+    "doom": {
+      "loading": "Starting DOOM...",
+      "keys": "Arrow keys or WASD to move, F or click to shoot, E or Space to open doors, Shift to run, Esc for the menu.",
+      "credit": "DOOM shareware by id Software. Engine: doom.wasm by Jacob Enget, GPL v2. No sound in this build.",
+      "quit": "Quit DOOM",
+      "crashed": "DOOM stopped. It was probably a Monday demon.",
+      "screen": "DOOM game screen",
+      "forward": "Forward",
+      "backward": "Backward",
+      "left": "Turn left",
+      "right": "Turn right",
+      "fire": "Shoot",
+      "use": "Open",
+      "enter": "Enter",
+      "menu": "Menu",
+      "weapon": "Next weapon"
+    },
+    "snake": {
+      "keys": "Arrow keys, WASD or swipe. Eat the letters in alphabetical order. Esc quits.",
+      "score": "Letters: {n} of {total}",
+      "over": "You ate {n} of {total} letters.",
+      "won": "The whole alphabet. You can read signs in Tbilisi now.",
+      "again": "Play again",
+      "quit": "Quit",
+      "screen": "Snake game screen"
+    },
+    "marshrutka": "It didn't stop. They never do unless you shout.",
+    "theme": {
+      "list": "Themes: {names}. Type theme and a name.",
+      "set": "Theme: {name}.",
+      "locked": "Gold is for people who find every easter egg."
+    },
+    "eggs": {
+      "found": "You found {n} of {total}.",
+      "hint": "hint: {hint}",
+      "all": "That's all of them. Try theme gold."
+    },
+    "history": "Nothing yet. This counts as the first one.",
+    "uptime": "You have had this page open for {n} minutes.",
+    "monday": "Monday mode is on. To stop it, end the task: taskkill monday",
+    "mondayOver": "SUCCESS: The process monday.exe has been terminated.",
+    "noMonday": "monday.exe is not running. Enjoy it.",
     "rain": "Look up.",
     "light": "Light mode. Three seconds is plenty.",
+    "god": "Degreelessness mode on.",
+    "keys": "Keys, weapons, full ammo. You still have to install the game.",
     "sudoHire": "Access granted. You have excellent taste.",
     "sudo": "You are not in the sudoers file. This will be reported to nobody.",
+    "sudoSandwich": "Okay.",
+    "sandwich": "What? Make it yourself.",
     "rm": "Nice try. This site is read-only.",
     "taskkill": "Access is denied. Use Oxet Task Manager, it's nicer.",
-    "ls": "Try work instead.",
+    "push": "Pushed to production on a Friday. Bold.",
+    "blame": "It was Monday.",
+    "gitUsage": "git log works here. So do blame and push, in a way.",
+    "vim": "You are now in vim. Just kidding, you'd still be here tomorrow.",
+    "coffee": "418: I'm a terminal, not a teapot.",
+    "ping": "Reply from Tbilisi: time=1ms. I'm sitting right next to it.",
+    "ssh": "Connection refused. Email works, though.",
+    "reboot": "Have you tried turning it off and leaving it off?",
+    "echo": "...",
     "unknown": "{cmd} is not a command here. Type help."
+  },
+  "eggs": {
+    "found": "Easter egg {n} of {total}: {name}",
+    "all": "You found every easter egg. Open the terminal and type theme gold.",
+    "list": {
+      "terminal": {
+        "name": "The terminal",
+        "hint": "you are looking at it"
+      },
+      "rain": {
+        "name": "Letter rain",
+        "hint": "an old cheat code, or five taps on my name"
+      },
+      "monday": {
+        "name": "Monday",
+        "hint": "type the worst day of the week"
+      },
+      "light": {
+        "name": "Three seconds of light",
+        "hint": "the mode this site doesn't have"
+      },
+      "npm": {
+        "name": "Wrong package manager",
+        "hint": "install something the wrong way"
+      },
+      "hire": {
+        "name": "Excellent taste",
+        "hint": "ask for me with administrator rights"
+      },
+      "doom": {
+        "name": "It runs DOOM",
+        "hint": "every machine has to run it one day"
+      },
+      "god": {
+        "name": "Degreelessness mode",
+        "hint": "a 1993 cheat code, anywhere on the site"
+      },
+      "snake": {
+        "name": "The whole alphabet",
+        "hint": "finish a meal of 33 letters"
+      },
+      "marshrutka": {
+        "name": "The minibus",
+        "hint": "catch a ride in Tbilisi"
+      },
+      "lost": {
+        "name": "Patience",
+        "hint": "wait for a page that doesn't exist"
+      },
+      "console": {
+        "name": "Developer tools",
+        "hint": "I left a message where developers look"
+      }
+    }
   }
 }

@@ -5,7 +5,7 @@ import { extname, join, normalize } from "node:path";
 
 const out = join(import.meta.dirname, "..", "out");
 const port = Number(process.argv[2] ?? 4173);
-const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".txt": "text/plain; charset=utf-8", ".json": "application/json", ".xml": "application/xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".woff": "font/woff" };
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".txt": "text/plain; charset=utf-8", ".json": "application/json", ".xml": "application/xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".wasm": "application/wasm" };
 
 const rules = [];
 for (const line of readFileSync(join(out, "_headers"), "utf8").split("\n")) {

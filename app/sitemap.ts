@@ -5,6 +5,6 @@ import { href, isReady, locales } from "@/lib/i18n";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["/", "/work", "/about", "/contact", ...projects.map((p) => `/work/${p.slug}`)];
+  const paths = ["/", "/projects", "/about", "/contact", ...projects.map((p) => `/projects/${p.slug}`)];
   return locales.filter(isReady).flatMap((locale) => paths.map((path) => ({ url: person.site + href(locale, path) })));
 }
