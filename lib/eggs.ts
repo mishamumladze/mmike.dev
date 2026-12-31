@@ -1,7 +1,7 @@
 import type { Messages } from "./i18n";
 
 export type EggId = keyof Messages["eggs"]["list"];
-export type Signal = "terminal" | "rain" | "monday" | "endMonday" | "light" | "god";
+export type Signal = "terminal" | "rain" | "monday" | "endMonday" | "light" | "god" | "crash" | "dog" | "customize";
 
 const key = "eggs";
 const signal = "mmike:signal";

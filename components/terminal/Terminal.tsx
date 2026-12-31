@@ -5,19 +5,20 @@ import { useRouter } from "next/navigation";
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { person } from "@/lib/data";
 import { installDoom, removeDoom } from "@/lib/doom";
-import { found, foundEggs, send } from "@/lib/eggs";
+import { found, foundEggs, send, type Signal } from "@/lib/eggs";
 import { href, type Locale } from "@/lib/i18n";
-import { complete, packages, run, themes, type Line, type PackageId, type Program, type State, type Theme } from "@/lib/shell";
+import { complete, nextCommands, packages, run, themes, type Line, type PackageId, type Program, type State, type Table, type Theme } from "@/lib/shell";
 import { fill } from "@/lib/text";
 import { makeWorld } from "@/lib/world";
 import { Marshrutka } from "./Marshrutka";
 
-const loadGame = { doom: () => import("./Doom"), snake: () => import("./Snake") };
+const loadGame = { doom: () => import("./Doom"), snake: () => import("./Snake"), win95: () => import("./Win95") };
 const Doom = lazy(() => loadGame.doom().then((m) => ({ default: m.Doom })));
 const Snake = lazy(() => loadGame.snake().then((m) => ({ default: m.Snake })));
+const Win95 = lazy(() => loadGame.win95().then((m) => ({ default: m.Win95 })));
 
 /** Kept while the page is open, so closing the window loses nothing. */
-const session: { lines: Line[]; cwd: string; history: string[] } = { lines: [], cwd: "", history: [] };
+const session: { lines: Line[]; cwd: string; history: string[]; table: Table } = { lines: [], cwd: "", history: [], table: {} };
 
 function load<T>(key: string, allowed: readonly T[]): T[] {
   try {
@@ -32,6 +33,8 @@ function save(key: string, value: unknown) {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {}
 }
+/** Things that happen on the page itself, so the terminal closes first. */
+const onPage: Signal[] = ["rain", "crash", "dog", "customize"];
 const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
 const megabytes = (bytes: number) => (bytes / 1_000_000).toFixed(1);
 
@@ -46,6 +49,7 @@ export default function Terminal({ locale, onClose }: { locale: Locale; onClose:
 
   const [lines, setLines] = useState(session.lines);
   const [cwd, setCwd] = useState(session.cwd);
+  const [table, setTable] = useState(session.table);
   const [input, setInput] = useState("");
   const [installed, setInstalled] = useState<PackageId[]>([]);
   const [theme, setTheme] = useState<Theme>("amber");
@@ -104,7 +108,7 @@ export default function Terminal({ locale, onClose }: { locale: Locale; onClose:
       if (name === "doom") {
         await Promise.all([installDoom((now) => replaceLast(progress(now))), loadGame.doom()]);
       } else {
-        if (name === "snake") await loadGame.snake();
+        if (name === "snake" || name === "win95") await loadGame[name]();
         for (let i = 1; i <= 6; i++) {
           await pause(70);
           replaceLast(progress((bytes / 6) * i));
@@ -124,6 +128,15 @@ export default function Terminal({ locale, onClose }: { locale: Locale; onClose:
     setBusy(false);
   }
 
+  const go = useCallback(
+    (path: string) => {
+      if (!open.current) return;
+      onClose();
+      router.push(href(locale, path));
+    },
+    [locale, onClose, router],
+  );
+
   function enter(typed: string) {
     setInput("");
     position.current = -1;
@@ -138,11 +151,16 @@ export default function Terminal({ locale, onClose }: { locale: Locale; onClose:
       minutes: Math.floor(performance.now() / 60_000),
       monday: "monday" in document.documentElement.dataset,
       theme,
+      table,
     };
     const result = run(typed, world, state);
     session.history = [...session.history, typed].slice(-100);
     print(...result.lines);
     if (result.egg) found(result.egg);
+    if (result.table) {
+      session.table = { ...table, ...result.table };
+      setTable(session.table);
+    }
     if (result.cwd !== undefined) {
       session.cwd = result.cwd;
       setCwd(result.cwd);
@@ -162,18 +180,14 @@ export default function Terminal({ locale, onClose }: { locale: Locale; onClose:
         save("theme", [effect.name]);
         return setTheme(effect.name);
       case "signal":
-        if (effect.name !== "rain") return send(effect.name);
+        if (!onPage.includes(effect.name)) return send(effect.name);
         setTimeout(() => {
           if (open.current) onClose();
-          send("rain");
-        }, 500);
+          send(effect.name);
+        }, 700);
         return;
       case "go":
-        setTimeout(() => {
-          if (!open.current) return;
-          onClose();
-          router.push(href(locale, effect.path));
-        }, 400);
+        setTimeout(() => go(effect.path), 400);
         return;
       case "install":
         return void install(effect.name);
@@ -222,7 +236,6 @@ export default function Terminal({ locale, onClose }: { locale: Locale; onClose:
     (n: number, won: boolean) => {
       setProgram(undefined);
       print({ text: won ? text.snake.won : fill(text.snake.over, { n, total: 33 }) });
-      if (won) found("snake");
     },
     [print, text],
   );
@@ -231,7 +244,9 @@ export default function Terminal({ locale, onClose }: { locale: Locale; onClose:
     print({ text: text.marshrutka });
   }, [print, text]);
 
-  const suggestions = ["help", "projects", "git log", "neofetch", ...(installed.includes("doom") ? ["doom"] : ["pnpm add doom"])];
+  const quitProgram = useCallback(() => setProgram(undefined), []);
+
+  const suggestions = [...nextCommands(table), "help", "projects", "git log", "neofetch", ...(installed.includes("doom") ? ["doom"] : ["pnpm add doom"])];
   const title = "grid size-11 place-items-center text-muted hover:text-text";
   return (
     <dialog
@@ -259,6 +274,7 @@ export default function Terminal({ locale, onClose }: { locale: Locale; onClose:
           <Suspense fallback={<p className="p-4 font-mono text-sm">...</p>}>
             {program === "doom" && <Doom text={text.doom} onQuit={quitDoom} />}
             {program === "snake" && <Snake text={text.snake} onQuit={quitSnake} />}
+            {program === "win95" && <Win95 text={text.win95} projects={world.projects} onGo={go} onQuit={quitProgram} />}
             {program === "marshrutka" && <Marshrutka onEnd={endRide} />}
           </Suspense>
         </div>

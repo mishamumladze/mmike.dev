@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { found } from "@/lib/eggs";
 import type { Messages } from "@/lib/i18n";
 import { alphabet, columns, newGame, rows, step, type Point } from "@/lib/snake";
 import { fill } from "@/lib/text";
@@ -82,6 +83,10 @@ export function Snake({ text, onQuit }: Props) {
       write(alphabet[eaten], game.food);
     }
   }, [game, eaten, state]);
+
+  useEffect(() => {
+    if (state === "won") found("snake");
+  }, [state]);
 
   function swipe(event: React.PointerEvent) {
     const start = finger.current;

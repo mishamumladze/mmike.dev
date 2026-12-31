@@ -3,11 +3,14 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { found, onSignal, send } from "@/lib/eggs";
 import type { Locale, Messages } from "@/lib/i18n";
+import { emptyLayout, layoutCss, loadLayout, saveLayout, type Layout } from "@/lib/layout";
 import { daysUntilMonday } from "@/lib/tbilisi";
 import { EggToast } from "./EggToast";
 import { Rain } from "./Rain";
 
 const Terminal = lazy(() => import("./terminal/Terminal"));
+const BlueScreen = lazy(() => import("./BlueScreen"));
+const Customize = lazy(() => import("./Customize"));
 const konami = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "KeyB", "KeyA"];
 
 declare global {
@@ -16,11 +19,24 @@ declare global {
   }
 }
 
-export function EasterEggs({ locale, email, monday, eggs }: { locale: Locale; email: string; monday: Messages["monday"]; eggs: Messages["eggs"] }) {
+type Props = { locale: Locale; email: string } & Pick<Messages, "monday" | "eggs" | "crash" | "customize">;
+
+export function EasterEggs({ locale, email, monday, eggs, crash, customize }: Props) {
   const [terminal, setTerminal] = useState(false);
   const [rain, setRain] = useState(false);
   const closeTerminal = useCallback(() => setTerminal(false), []);
   const endRain = useCallback(() => setRain(false), []);
+  const [crashed, setCrashed] = useState(false);
+  const endCrash = useCallback(() => setCrashed(false), []);
+  const [editing, setEditing] = useState(false);
+  const endEditing = useCallback(() => setEditing(false), []);
+  const [layout, setLayout] = useState(emptyLayout);
+  const changeLayout = useCallback((next: Layout) => {
+    setLayout(next);
+    saveLayout(next);
+  }, []);
+
+  useEffect(() => setLayout(loadLayout()), []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -29,6 +45,8 @@ export function EasterEggs({ locale, email, monday, eggs }: { locale: Locale; em
     const stop = onSignal((name) => {
       if (name === "terminal") setTerminal(true);
       if (name === "rain") setRain(true);
+      if (name === "crash") setCrashed(true);
+      if (name === "customize") setEditing(true);
       if (name === "god") root.dataset.god = "";
       if (name === "monday") {
         root.dataset.monday = "";
@@ -49,6 +67,10 @@ export function EasterEggs({ locale, email, monday, eggs }: { locale: Locale; em
     let typed = "";
     function onKey(event: KeyboardEvent) {
       const { target } = event;
+      if (event.ctrlKey && !event.shiftKey && !event.altKey && event.code === "KeyE" && !document.querySelector("dialog[open]")) {
+        event.preventDefault();
+        return setEditing((old) => !old);
+      }
       if (target instanceof Element && target.closest("input, textarea, dialog, [contenteditable]")) return;
       if (event.ctrlKey || event.altKey || event.metaKey) return;
       if (event.code === "Backquote" || event.key === "`") {
@@ -106,6 +128,11 @@ export function EasterEggs({ locale, email, monday, eggs }: { locale: Locale; em
     <>
       <Suspense>{terminal && <Terminal locale={locale} onClose={closeTerminal} />}</Suspense>
       {rain && <Rain onEnd={endRain} />}
+      <Suspense>
+        {crashed && <BlueScreen text={crash} onEnd={endCrash} />}
+        {editing && <Customize layout={layout} text={customize} onChange={changeLayout} onClose={endEditing} />}
+      </Suspense>
+      <style>{layoutCss(layout)}</style>
       <EggToast text={eggs} />
     </>
   );

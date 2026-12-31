@@ -5,6 +5,7 @@ import { BrandIcon } from "./BrandIcon";
 import { Clock } from "./Clock";
 import { CopyButton } from "./CopyButton";
 import { GitHubIcon } from "./GitHubIcon";
+import { StreetDog } from "./StreetDog";
 import { TerminalButton } from "./TerminalButton";
 
 const box = "grid size-11 place-items-center rounded-md text-muted transition-colors hover:text-accent";
@@ -13,6 +14,9 @@ export function Footer({ locale, messages }: { locale: Locale; messages: Message
   const { contact, footer } = messages;
   return (
     <footer className="mt-28 border-t border-line">
+      <div className="shell relative">
+        <StreetDog text={messages.dog} />
+      </div>
       <div className="shell flex flex-wrap items-end justify-between gap-x-12 gap-y-8 py-14">
         <div>
           <h2 className="text-2xl">{footer.title}</h2>

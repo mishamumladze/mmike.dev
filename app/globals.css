@@ -193,6 +193,64 @@
   }
 }
 
+.boot-line {
+  opacity: 0;
+  animation: boot 0s forwards;
+}
+@keyframes boot {
+  to {
+    opacity: 1;
+  }
+}
+
+.dog svg {
+  display: block;
+}
+.dog[data-left="true"] svg {
+  scale: -1 1;
+}
+.dog-tail {
+  transform-origin: 17px 32px;
+  animation: wag 420ms ease-in-out infinite alternate;
+}
+.dog-leg-a,
+.dog-leg-b {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+.dog[data-walking="true"] .dog-leg-a {
+  animation: trot 230ms ease-in-out infinite alternate;
+}
+.dog[data-walking="true"] .dog-leg-b {
+  animation: trot 230ms ease-in-out infinite alternate-reverse;
+}
+.dog-breath {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: breathe 2.6s ease-in-out infinite alternate;
+}
+@keyframes wag {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+@keyframes trot {
+  from {
+    transform: rotate(-22deg);
+  }
+  to {
+    transform: rotate(22deg);
+  }
+}
+@keyframes breathe {
+  to {
+    transform: scaleY(1.05);
+  }
+}
+
 @media print {
   :root {
     color-scheme: light;
@@ -222,5 +280,6 @@ dialog::backdrop {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

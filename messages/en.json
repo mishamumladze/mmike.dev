@@ -2,7 +2,7 @@
   "meta": {
     "home": {
       "title": "Misha Mumladze, developer in Tbilisi",
-      "description": "I build Windows apps in Rust and websites in TypeScript, and I interpret between Georgian and English."
+      "description": "I build Windows apps in Rust and websites in TypeScript, and I used to interpret between Georgian and English."
     },
     "projects": {
       "title": "Projects",
@@ -27,7 +27,7 @@
     "untranslated": "Not translated yet"
   },
   "home": {
-    "lead": "I build Windows apps and websites in Tbilisi. I also interpret between Georgian and English, so I care about saying things clearly.",
+    "lead": "I build Windows apps and websites in Tbilisi. I used to interpret between Georgian and English, so I care about saying things clearly.",
     "viewProjects": "View projects",
     "stack": "What I mostly use",
     "projects": "Projects",
@@ -85,7 +85,7 @@
     "interpkit": {
       "summary": "An offline desktop toolkit for interpreters: shift tracker, two-language scripts, live captions and call notes.",
       "role": "Designer and developer",
-      "why": "An interpreter on a call needs shift codes, scripts in two languages and somewhere to write names down, all at once. I do that job, so I put everything in one window.",
+      "why": "An interpreter on a call needs shift codes, scripts in two languages and somewhere to write names down, all at once. I had that job, so I put everything in one window.",
       "what": {
         "a": "A shift tracker that copies shift and break codes in one click and keeps a log with times.",
         "b": "A script library that keeps both languages of a script side by side, with search, categories and favorites.",
@@ -206,14 +206,18 @@
     "title": "About",
     "lead": "I'm Misha, a developer in Tbilisi, Georgia, and the founder of Oxet.",
     "p1": "Lately I mostly write Rust. I like native Windows software that opens at once and stays out of the way, and Oxet Task Manager is where I'm putting that into practice.",
-    "p2": "I also build websites for businesses here, usually in more than one language. Interpreting for a living makes me picky about wording, and about interfaces that say one thing and mean another.",
+    "p2": "I also build websites for businesses here, usually in more than one language. Working as an interpreter made me picky about wording, and about interfaces that say one thing and mean another.",
     "bioLabel": "My GitHub bio, in full:",
     "experience": "Experience",
     "now": "now",
     "jobs": {
+      "axendi": {
+        "role": "Truck sales manager",
+        "text": "I manage truck sales, and I keep building software alongside it."
+      },
       "clearsource": {
         "role": "Interpreter",
-        "text": "I interpret live calls between Georgian and English. It is a lot like debugging: listen closely, and pass on exactly what was said."
+        "text": "I interpreted live calls between Georgian and English. It was a lot like debugging: listen closely, and pass on exactly what was said."
       },
       "repair": {
         "role": "Computer repair technician",
@@ -315,6 +319,7 @@
       "neofetch": "facts about this machine",
       "pnpm": "install things: pnpm search",
       "theme": "change the colors of this window",
+      "customize": "move and hide parts of this site, or press Ctrl+E",
       "eggs": "easter eggs you have found",
       "clear": "clear the screen",
       "exit": "close the terminal",
@@ -354,7 +359,9 @@
       "doom": "The 1993 original. Yes, really.",
       "snake": "Eat the Georgian alphabet, all 33 letters in order",
       "marshrutka": "Tbilisi public transport, simulated",
-      "cowsay": "A cow with opinions"
+      "cowsay": "A cow with opinions",
+      "win95": "A whole operating system, in 95 KB",
+      "nightshift": "A repair call at 2 in the morning. Text only, like the good ones"
     },
     "doom": {
       "loading": "Starting DOOM...",
@@ -417,7 +424,142 @@
     "ssh": "Connection refused. Email works, though.",
     "reboot": "Have you tried turning it off and leaving it off?",
     "echo": "...",
-    "unknown": "{cmd} is not a command here. Type help."
+    "unknown": "{cmd} is not a command here. Type help.",
+    "customize": "Customize mode. Move things around, nobody else will see it.",
+    "whistle": "You whistle. At the bottom of the page, one ear moves.",
+    "crash": "Are you sure? Too late.",
+    "nodeModules": "The heaviest folder in the universe is gone. You feel lighter.",
+    "khinkali": {
+      "order": "A plate of ten khinkali arrives, too hot to touch. Type eat.",
+      "none": "There is nothing on the table. Type khinkali to order.",
+      "first": "One. You bite, drink the broth and leave the top on the plate.",
+      "more": "{n} tops on the plate.",
+      "half": "Five tops on the plate. Respectable.",
+      "nine": "Nine. Your belt asks for a meeting.",
+      "done": "Ten tops on the plate. The waiter nods. That's the highest award there is.",
+      "fork": "A fork? The broth runs out, the restaurant goes quiet, and the waiter takes the plate away. Here is a new one. Use your hands."
+    },
+    "supra": {
+      "start": "The tamada stands up. Fill your glass, lemonade counts. After each toast, type cheers.",
+      "none": "Nobody has raised a glass yet. Type supra to sit down.",
+      "beer": "Beer is for toasting enemies. Wine, please.",
+      "end": "The tamada sits down. It's 4 in the morning, and somebody has started to sing.",
+      "toasts": {
+        "a": "To peace.",
+        "b": "To Georgia, and to everyone who came to this table.",
+        "c": "To our parents, who still aren't sure what we do for work, but tell everyone it's computers.",
+        "d": "To friendship. May your friends be many, may they live close, and may they never ask you to look at their printer.",
+        "e": "To love, which is like a good deploy: nobody knows why it worked, everyone is grateful, and nobody should touch anything until morning.",
+        "f": "To our guests. A guest is a gift from God, so eat, drink, and don't even try to leave. There is more food in the kitchen, more behind that, and my grandmother has just started another tray.",
+        "g": "And now the last toast, which I will keep short. When my grandfather was young, he had a donkey. The donkey had a cousin. The cousin lived in Kutaisi, and this is important, because in Kutaisi there is a bridge, and under the bridge there is a river, and that river, my friends, never once asked where it was going. So let us be like the river, and not like the donkey. What was I saying? To everyone we have toasted, once more, and to anyone we forgot!"
+      }
+    },
+    "nightshift": {
+      "choose": "Type the number of your choice.",
+      "end": "The end. Type nightshift to answer the phone again.",
+      "scenes": {
+        "ring": {
+          "text": "02:07. Your phone rings. A stranger says: \"It's broken.\" You can hear a fan, and somebody crying softly.",
+          "a": "Ask what happened",
+          "b": "Ask if it's plugged in",
+          "c": "Go back to sleep"
+        },
+        "sleep": {
+          "text": "You sleep very well. In the morning there are 14 missed calls, and it's Monday."
+        },
+        "nothing": {
+          "text": "\"I didn't do anything,\" says the stranger. In this business that means they did something.",
+          "a": "Ask what exactly they didn't do",
+          "b": "Put on your shoes and go"
+        },
+        "plug": {
+          "text": "A long silence. \"It is now.\" The fan gets louder, but the screen stays black.",
+          "a": "Put on your shoes and go",
+          "b": "Say it's fixed and hang up"
+        },
+        "hangUp": {
+          "text": "Two seconds later the phone rings again. It will keep ringing. It rings in your dreams."
+        },
+        "folder": {
+          "text": "They needed space, so they deleted a big folder. The folder was called Windows.",
+          "a": "Take a USB stick and go",
+          "b": "Recommend a typewriter"
+        },
+        "typewriter": {
+          "text": "They buy one. A week later they call you, because it has no Wi-Fi."
+        },
+        "lift": {
+          "text": "Eighth floor. The lift only takes coins, and you have none.",
+          "a": "Take the stairs",
+          "b": "Wait for a neighbor with coins"
+        },
+        "neighbor": {
+          "text": "A neighbor arrives, pays for the lift, and mentions that their laptop is slow too.",
+          "a": "Promise to call them tomorrow"
+        },
+        "flat": {
+          "text": "The PC is open on the carpet. A cat is asleep on top of it. The screen says: no disk found.",
+          "a": "Move the cat",
+          "b": "Start from the USB stick",
+          "c": "Ask the cat what it knows"
+        },
+        "stick": {
+          "text": "Setup starts and asks where to install Windows. The list of disks is empty. The cat looks away.",
+          "a": "Look under the cat"
+        },
+        "cat": {
+          "text": "The cat says nothing. It has clearly been told not to talk without a lawyer.",
+          "a": "Look under the cat"
+        },
+        "cable": {
+          "text": "Under the cat there is a loose disk cable, still warm.",
+          "a": "Plug it in"
+        },
+        "fixed": {
+          "text": "It starts. Eleven years of photos, all still there. They bring you tea, then cake, then homemade wine. \"While you're here,\" they say, \"the printer...\"",
+          "a": "Have a look at the printer",
+          "b": "Run"
+        },
+        "printer": {
+          "text": "Nobody has seen you since. The printer still says it's offline."
+        },
+        "home": {
+          "text": "You're home at 04:30 with a bag of cake. This is more or less how I learned to fix computers."
+        }
+      }
+    },
+    "win95": {
+      "screen": "A desktop from 1995",
+      "start": "Start",
+      "computer": "My Computer",
+      "bin": "Recycle Bin",
+      "mines": "Minesweeper",
+      "notes": "readme.txt",
+      "shutDown": "Shut Down...",
+      "safe": "It's now safe to turn off your computer.",
+      "safeHint": "Or press any key to go back to the terminal.",
+      "close": "Close {name}",
+      "projects": "My projects are on drive C. Click one to open its page.",
+      "restore": "{name} can't be restored. Nobody misses it.",
+      "binHint": "Click a file to restore it.",
+      "readme": {
+        "a": "Welcome to 1995. The internet is slow, but so is everything else.",
+        "b": "You can drag the windows by their title bars. That was a big deal once.",
+        "c": "If something stops responding, that's normal."
+      },
+      "field": "Minefield",
+      "minesLeft": "{n} mines left",
+      "flagMode": "Flags",
+      "again": "New game",
+      "hint": "Right-click to put a flag, or turn on Flags and tap.",
+      "won": "You cleared the field. Your lunch break is over.",
+      "lost": "Boom. It happens to the best of us.",
+      "cell": "Row {row}, column {column}: {state}",
+      "closed": "closed",
+      "flagged": "flag",
+      "mine": "mine",
+      "empty": "empty"
+    }
   },
   "eggs": {
     "found": "Easter egg {n} of {total}: {name}",
@@ -470,7 +612,63 @@
       "console": {
         "name": "Developer tools",
         "hint": "I left a message where developers look"
+      },
+      "customize": {
+        "name": "Interior designer",
+        "hint": "this site has the same Ctrl+E as Oxet. Move something"
+      },
+      "crash": {
+        "name": "Your PC is fine",
+        "hint": "delete everything, and mean it"
+      },
+      "dog": {
+        "name": "Good dog",
+        "hint": "someone sleeps at the bottom of every page"
+      },
+      "khinkali": {
+        "name": "Ten tops",
+        "hint": "order dumplings and finish the plate, without a fork"
+      },
+      "supra": {
+        "name": "Last guest standing",
+        "hint": "sit down at a Georgian feast and stay until the end"
+      },
+      "nightshift": {
+        "name": "House call",
+        "hint": "pick up the phone at 2 in the morning and fix it"
+      },
+      "win95": {
+        "name": "1995",
+        "hint": "install a much older Windows"
       }
     }
+  },
+  "dog": {
+    "sleeping": "Street dog, asleep. Wake it up",
+    "awake": "Pet the dog",
+    "a": "Good dog.",
+    "b": "It's vaccinated. See the ear tag?",
+    "c": "It would like some of your khinkali."
+  },
+  "crash": {
+    "title": "mmike.dev ran into a problem",
+    "text": "You deleted everything, so now we have to restart. Your own computer is fine. This is only a website.",
+    "progress": "{n}% complete",
+    "code": "Stop code: {code}",
+    "boot": {
+      "a": "Looking for a keyboard... found.",
+      "b": "Looking for Monday... not found. Good.",
+      "c": "Restoring everything you deleted..."
+    }
+  },
+  "customize": {
+    "title": "Customize mode",
+    "text": "Drag a handle to move a part, or use the arrow keys on it. Only you see the result.",
+    "move": "Move {name}",
+    "hide": "Hide {name}",
+    "hidden": "Hidden on this page:",
+    "show": "Show {name}",
+    "reset": "Reset everything",
+    "done": "Done"
   }
 }

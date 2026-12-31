@@ -66,6 +66,12 @@ Press `` ` `` on any page. There is a file system, a package manager and more ea
 
 DOOM is downloaded only when a visitor runs `pnpm add doom`. The engine is [doom.wasm](https://github.com/jacobenget/doom.wasm) by Jacob Enget, under the GPL v2, with the shareware episode by id Software. Its license and source link are in `public/doom/`.
 
+## Customize mode
+
+Ctrl+E lets a visitor move and hide parts of the site. The result is saved in their browser and only becomes CSS (`lib/layout.ts`).
+
+To make something movable, put `data-parts="group"` on a flex or grid container and `data-part="name"` on each thing directly inside it.
+
 ## Credits
 
 [FiraGO](https://github.com/bBoxType/FiraGO) (SIL OFL), [Lucide](https://lucide.dev) (ISC), brand icons from [Bootstrap Icons](https://icons.getbootstrap.com) (MIT).

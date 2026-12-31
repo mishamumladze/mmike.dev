@@ -11,7 +11,8 @@ export function About({ locale }: { locale: Locale }) {
   const month = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" });
 
   return (
-    <div className="shell pt-10 sm:pt-16">
+    <div data-parts="about" className="shell flex flex-col pt-10 sm:pt-16">
+      <div data-part="intro">
       <h1 className="text-5xl font-bold tracking-tight sm:text-7xl">{about.title}</h1>
       <div className="mt-8 grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]">
         <div className="max-w-[42rem]">
@@ -26,15 +27,16 @@ export function About({ locale }: { locale: Locale }) {
           </p>
         </div>
       </div>
+      </div>
 
-      <section className={section} aria-labelledby="experience">
+      <section data-part="experience" className={section} aria-labelledby="experience">
         <h2 id="experience" className="text-3xl">
           {about.experience}
         </h2>
-        <Jobs messages={messages} />
+        <Jobs messages={messages} locale={locale} />
       </section>
 
-      <section className={section} aria-labelledby="history">
+      <section data-part="history" className={section} aria-labelledby="history">
         <div>
           <h2 id="history" className="text-3xl">
             {about.history}
@@ -53,7 +55,7 @@ export function About({ locale }: { locale: Locale }) {
         </ol>
       </section>
 
-      <section className={section} aria-labelledby="skills">
+      <section data-part="skills" className={section} aria-labelledby="skills">
         <div>
           <h2 id="skills" className="text-3xl">
             {about.skills}
@@ -87,7 +89,7 @@ export function About({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className={section} aria-labelledby="principles">
+      <section data-part="principles" className={section} aria-labelledby="principles">
         <h2 id="principles" className="text-3xl">
           {about.principles}
         </h2>
@@ -98,7 +100,7 @@ export function About({ locale }: { locale: Locale }) {
         </ul>
       </section>
 
-      <section className={section} aria-labelledby="languages">
+      <section data-part="languages" className={section} aria-labelledby="languages">
         <h2 id="languages" className="text-3xl">
           {about.languages}
         </h2>

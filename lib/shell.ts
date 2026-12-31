@@ -1,15 +1,18 @@
 import type { EggId, Signal } from "./eggs";
 import type { Messages } from "./i18n";
+import { firstScene, repaired, story, type Scene } from "./nightshift.ts";
 import { fill } from "./text.ts";
 
 export type Line = { text: string; left?: string; tone?: "muted" | "accent" | "input"; href?: string };
-export const programs = ["doom", "snake", "marshrutka"] as const;
+export const programs = ["doom", "snake", "marshrutka", "win95"] as const;
 export type Program = (typeof programs)[number];
-export type PackageId = Program | "cowsay";
+export type PackageId = Program | "cowsay" | "nightshift";
 export const packages: Record<PackageId, { version: string; bytes: number }> = {
   doom: { version: "1.9.0", bytes: 4559928 },
   snake: { version: "3.3.0", bytes: 4096 },
   marshrutka: { version: "37.0.0", bytes: 2048 },
+  win95: { version: "4.0.950", bytes: 95000 },
+  nightshift: { version: "2.0.7", bytes: 2070 },
   cowsay: { version: "1.0.0", bytes: 512 },
 };
 export const themes = ["amber", "green", "dos", "paper", "gold"] as const;
@@ -22,7 +25,10 @@ export type Effect =
   | { type: "install" | "remove"; name: PackageId }
   | { type: "run"; name: Program }
   | { type: "theme"; name: Theme };
-export type Result = { lines: Line[]; effect?: Effect; cwd?: string; egg?: EggId };
+export type Result = { lines: Line[]; effect?: Effect; cwd?: string; egg?: EggId; table?: Partial<Table> };
+
+/** What is going on in the terminal: khinkali eaten, toasts heard, the scene of the story. */
+export type Table = { plate?: number; toast?: number; scene?: Scene };
 
 export type World = {
   text: Messages["terminal"];
@@ -45,13 +51,14 @@ export type State = {
   minutes: number;
   monday: boolean;
   theme: Theme;
+  table: Table;
 };
 
 const say = (...lines: string[]): Result => ({ lines: lines.map((text) => ({ text })) });
-const isPackage = (name: string): name is PackageId => name in packages;
+const isPackage = (name: string): name is PackageId => Object.hasOwn(packages, name);
 
 /** Commands that Tab can complete. Hidden ones are left out on purpose. */
-const known = ["help", "projects", "open", "about", "skills", "contact", "ls", "cat", "cd", "pwd", "tree", "git", "neofetch", "pnpm", "theme", "eggs", "history", "date", "uptime", "echo", "clear", "exit"];
+const known = ["help", "projects", "open", "about", "skills", "contact", "ls", "cat", "cd", "pwd", "tree", "git", "neofetch", "pnpm", "theme", "customize", "eggs", "history", "date", "uptime", "echo", "clear", "exit"];
 
 export function run(input: string, world: World, state: State): Result {
   const { text } = world;
@@ -144,6 +151,33 @@ export function run(input: string, world: World, state: State): Result {
     case "fortune":
       return say(world.rules[Math.floor(Math.random() * world.rules.length)]);
 
+    case "customize":
+      return { ...say(text.customize), effect: { type: "signal", name: "customize" } };
+    case "dog":
+    case "pet":
+    case "whistle":
+      return { ...say(text.whistle), effect: { type: "signal", name: "dog" } };
+    case "khinkali":
+      return { ...say(text.khinkali.order), table: { plate: 0 } };
+    case "eat":
+    case "fork":
+      return eat(command === "fork" || /fork|knife/.test(arg), world, state);
+    case "supra":
+      return toast(0, world);
+    case "cheers":
+    case "gaumarjos":
+    case "drink":
+    case "toast":
+      return state.table.toast === undefined ? say(text.supra.none) : toast(state.table.toast, world);
+    case "beer":
+      return say(text.supra.beer);
+    case "1":
+    case "2":
+    case "3": {
+      const next = state.table.scene && story[state.table.scene][Number(command) - 1];
+      if (next) return tell(next, world);
+      return say(state.table.scene ? text.nightshift.choose : fill(text.unknown, { cmd: first }));
+    }
     case "monday":
       return { ...say(text.monday), effect: { type: "signal", name: "monday" }, egg: "monday" };
     case "rain":
@@ -163,7 +197,7 @@ export function run(input: string, world: World, state: State): Result {
     case "sudo":
       if (/^hire([ -]me)?$/.test(arg)) return { ...say(text.sudoHire), effect: { type: "mail" }, egg: "hire" };
       if (arg.includes("sandwich")) return say(text.sudoSandwich);
-      if (/^(npm|npx)\b/.test(arg)) return run(rest, world, state);
+      if (/^(npm|npx|rm|del|format|mkfs)\b/.test(arg)) return run(rest, world, state);
       return say(text.sudo);
     case "make":
       return say(arg.includes("sandwich") ? text.sandwich : text.reboot);
@@ -171,6 +205,8 @@ export function run(input: string, world: World, state: State): Result {
     case "del":
     case "format":
     case "mkfs":
+      if (arg.includes("node_modules")) return say(text.nodeModules);
+      if (command === "rm" ? /(^|\s)-\w*r/.test(arg) : arg) return { ...say(text.crash), effect: { type: "signal", name: "crash" }, egg: "crash" };
       return say(text.rm);
     case "taskkill":
     case "kill":
@@ -212,9 +248,41 @@ export function run(input: string, world: World, state: State): Result {
   if (isPackage(name)) {
     if (!state.installed.includes(name)) return say(fill(text.pnpm.needs, { name }));
     if (name === "cowsay") return { lines: cow(rest || world.rules[0]) };
+    if (name === "nightshift") return tell(firstScene, world);
     return { lines: [], effect: { type: "run", name } };
   }
   return say(fill(text.unknown, { cmd: first }));
+}
+
+/** Nobody eats khinkali with a fork. The tops stay on the plate and are counted. */
+function eat(fork: boolean, { text: { khinkali } }: World, { table }: State): Result {
+  if (table.plate === undefined) return say(khinkali.none);
+  if (fork) return { ...say(khinkali.fork), table: { plate: 0 } };
+  const n = table.plate + 1;
+  if (n === 10) return { ...say(khinkali.done), table: { plate: undefined }, egg: "khinkali" };
+  const special: Record<number, string> = { 1: khinkali.first, 5: khinkali.half, 9: khinkali.nine };
+  return { ...say(special[n] ?? fill(khinkali.more, { n })), table: { plate: n } };
+}
+
+function toast(n: number, { text: { supra } }: World): Result {
+  const toasts = Object.values(supra.toasts);
+  const lines: Line[] = [{ text: toasts[n], tone: "accent" }];
+  if (n === 0) lines.unshift({ text: supra.start });
+  if (n < toasts.length - 1) return { lines, table: { toast: n + 1 } };
+  return { lines: [...lines, { text: supra.end }], table: { toast: undefined }, egg: "supra" };
+}
+
+function tell(scene: Scene, { text: { nightshift } }: World): Result {
+  const { text, ...choices }: { text: string; a?: string; b?: string; c?: string } = nightshift.scenes[scene];
+  const lines: Line[] = [{ text }, ...Object.values(choices).map((choice, i) => ({ text: `${i + 1}. ${choice}`, tone: "accent" as const }))];
+  if (story[scene].length) return { lines: [...lines, { text: nightshift.choose, tone: "muted" }], table: { scene } };
+  return { lines: [...lines, { text: nightshift.end, tone: "muted" }], table: { scene: undefined }, egg: repaired.includes(scene) ? "nightshift" : undefined };
+}
+
+/** Buttons for what can be typed next, so phones don't need the keyboard. */
+export function nextCommands({ scene, plate, toast }: Table): string[] {
+  if (scene) return story[scene].map((_, i) => String(i + 1));
+  return [...(plate === undefined ? [] : ["eat"]), ...(toast === undefined ? [] : ["cheers"])];
 }
 
 function open(arg: string, { text, projects, pages }: World): Result {

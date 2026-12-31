@@ -14,9 +14,9 @@ export function Contact({ locale }: { locale: Locale }) {
       <p className="mt-5 max-w-[36rem] text-lg text-muted">{contact.lead}</p>
 
       <h2 className="sr-only">{contact.channels}</h2>
-      <ul className="mt-14 border-t border-line">
+      <ul data-parts="contacts" className="mt-14 flex flex-col border-t border-line">
         {contacts.map(({ id, name, value, url }) => (
-          <li key={id} className="grid grid-cols-[1.25rem_minmax(0,1fr)_auto] items-center gap-x-4 border-b border-line py-3 sm:grid-cols-[1.25rem_8rem_minmax(0,1fr)_auto]">
+          <li key={id} data-part={id} className="grid grid-cols-[1.25rem_minmax(0,1fr)_auto] items-center gap-x-4 border-b border-line py-3 sm:grid-cols-[1.25rem_8rem_minmax(0,1fr)_auto]">
             <span className="text-muted">
               <BrandIcon id={id} size={20} />
             </span>

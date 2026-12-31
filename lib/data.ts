@@ -150,10 +150,12 @@ export const projects: Project[] = [
   },
 ];
 
-export const jobs: { id: keyof Messages["about"]["jobs"]; place?: string; from: number; to?: number }[] = [
-  { id: "clearsource", place: "ClearSource Translations", from: 2026 },
-  { id: "repair", from: 2025, to: 2026 },
-  { id: "funtravel", place: "FunTravelGeorgia", from: 2019, to: 2025 },
+/** Dates are a year, or a year and month. */
+export const jobs: { id: keyof Messages["about"]["jobs"]; place?: string; from: string; to?: string }[] = [
+  { id: "axendi", place: "Axendi Sales", from: "2026-11" },
+  { id: "clearsource", place: "ClearSource Translations", from: "2026", to: "2026" },
+  { id: "repair", from: "2025", to: "2026" },
+  { id: "funtravel", place: "FunTravelGeorgia", from: "2019", to: "2025" },
 ];
 
 export const events: { id: keyof Messages["about"]["events"]; date: string }[] = [

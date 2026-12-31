@@ -3,7 +3,10 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { contacts, projects } from "../lib/data.ts";
 import { notes, shares } from "../lib/github.ts";
-import { complete, resolve, run, type State, type World } from "../lib/shell.ts";
+import { layoutCss, merged, moved, parseLayout } from "../lib/layout.ts";
+import { around, flagCell, mineCount, newField, openCell } from "../lib/mines.ts";
+import { repaired, story } from "../lib/nightshift.ts";
+import { complete, nextCommands, resolve, run, type State, type World } from "../lib/shell.ts";
 import { alphabet, newGame, step } from "../lib/snake.ts";
 import { daysUntilMonday, moment } from "../lib/tbilisi.ts";
 import { fill, hasText, overlay, type Tree } from "../lib/text.ts";
@@ -93,7 +96,7 @@ const world: World = {
   files: { "about.txt": ["me"], "projects/oxet.txt": ["Oxet"], ".secrets/todo.txt": ["sleep"] },
   dependencies: { next: "^16.0.0" },
 };
-const state: State = { cwd: "", installed: [], eggs: [], history: [], minutes: 0, monday: false, theme: "amber" };
+const state: State = { cwd: "", installed: [], eggs: [], history: [], minutes: 0, monday: false, theme: "amber", table: {} };
 const go = (input: string, change: Partial<State> = {}) => run(input, world, { ...state, ...change });
 const said = (input: string, change?: Partial<State>) => go(input, change).lines.map((l) => l.text).join("\n");
 
@@ -161,4 +164,82 @@ test("snake: walls wrap, letters count, biting yourself ends it", () => {
   const loop = [{ x: 5, y: 5 }, { x: 5, y: 6 }, { x: 6, y: 6 }, { x: 6, y: 5 }, { x: 6, y: 4 }];
   assert.equal(step({ ...game, body: loop, way: { x: 0, y: -1 } }, { x: 1, y: 0 }).state, "over");
   assert.equal(step({ ...game, body: [{ x: 1, y: 1 }], food: { x: 2, y: 1 }, eaten: 32 }, { x: 1, y: 0 }).state, "won");
+});
+
+/** Types commands one after another, keeping what is on the table. */
+function play(...inputs: string[]) {
+  let table: State["table"] = {};
+  let last = go("echo");
+  for (const input of inputs) {
+    last = go(input, { installed: ["nightshift"], table });
+    table = { ...table, ...last.table };
+  }
+  return { ...last, table };
+}
+
+test("terminal: ten khinkali, no fork", () => {
+  const eat = Array<string>(9).fill("eat");
+  assert.equal(said("eat"), en.terminal.khinkali.none);
+  assert.equal(play("khinkali", ...eat).egg, undefined);
+  assert.equal(play("khinkali", ...eat, "eat").egg, "khinkali");
+  assert.equal(play("khinkali", ...eat, "eat with fork").table.plate, 0);
+  assert.equal(play("khinkali", ...eat, "eat").table.plate, undefined);
+});
+
+test("terminal: every toast is longer than the last, and the feast ends", () => {
+  const toasts = Object.values<string>(en.terminal.supra.toasts);
+  for (let i = 1; i < toasts.length; i++) assert.ok(toasts[i].length > toasts[i - 1].length, toasts[i]);
+  const cheers = Array<string>(toasts.length - 1).fill("cheers");
+  assert.equal(play("supra", ...cheers).egg, "supra");
+  assert.equal(play("supra", ...cheers.slice(1)).egg, undefined);
+  assert.equal(said("cheers"), en.terminal.supra.none);
+});
+
+test("night shift: every choice has a text, every scene can be reached and ended", () => {
+  const scenes = en.terminal.nightshift.scenes;
+  const seen = new Set<string>();
+  const visit = (id: keyof typeof story) => {
+    if (seen.has(id)) return;
+    seen.add(id);
+    assert.equal(Object.keys(scenes[id]).length - 1, story[id].length, id);
+    story[id].forEach(visit);
+  };
+  visit("ring");
+  assert.deepEqual([...seen].sort(), Object.keys(scenes).sort());
+  assert.ok(repaired.every((id) => story[id].length === 0));
+  assert.equal(play("nightshift", "1", "2", "1", "1", "1", "2").egg, "nightshift");
+  assert.equal(play("nightshift", "3").egg, undefined);
+  assert.deepEqual(nextCommands(play("nightshift").table), ["1", "2", "3"]);
+  assert.match(said("1"), /not a command/);
+});
+
+test("terminal: only deleting on purpose crashes the site", () => {
+  const crash = { type: "signal", name: "crash" };
+  for (const input of ["rm -rf /", "sudo rm -fr /", "format c:", "del system32"]) assert.deepEqual(go(input).effect, crash, input);
+  for (const input of ["rm", "rm about.txt", "rm -rf node_modules", "format"]) assert.equal(go(input).effect, undefined, input);
+});
+
+test("minesweeper: the first click is safe, flags protect, opening the rest wins", () => {
+  for (let i = 0; i < 81; i++) {
+    const field = openCell(newField(), i);
+    assert.equal(field.cells.filter((c) => c.mine).length, mineCount);
+    assert.ok(field.cells[i].open && field.cells[i].near === 0 && around(i).every((n) => field.cells[n].open));
+  }
+  let field = openCell(newField(), 40);
+  const mine = field.cells.findIndex((c) => c.mine);
+  assert.equal(openCell(flagCell(field, mine), mine).state, "playing");
+  assert.equal(openCell(field, mine).state, "lost");
+  field.cells.forEach((cell, i) => !cell.mine && (field = openCell(field, i)));
+  assert.equal(field.state, "won");
+});
+
+test("customize mode: order, hiding and broken storage", () => {
+  assert.deepEqual(moved(["a", "b", "c"], "a", 2), ["b", "c", "a"]);
+  assert.deepEqual(moved(["a", "b", "c"], "c", 0), ["c", "a", "b"]);
+  assert.deepEqual(merged(["c", "gone", "a"], ["a", "b", "c"]), ["c", "a", "b"]);
+  const css = layoutCss({ order: { home: ["b", "a"] }, hidden: ["home/a"] });
+  assert.match(css, /data-part="b"\]\{order:0\}/);
+  assert.match(css, /data-part="a"\]\{display:none!important\}/);
+  for (const text of [null, "", "{}", "[]", '{"order":{"a":1},"hidden":[]}']) assert.deepEqual(parseLayout(text), { order: {}, hidden: [] });
+  assert.deepEqual(parseLayout('{"order":{"a":["x\\"]{}"]},"hidden":["}</style>/x"]}'), { order: {}, hidden: [] });
 });

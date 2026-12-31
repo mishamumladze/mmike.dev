@@ -2,7 +2,7 @@
   "Oxet-Team/oxet-task-manager": {
     "stars": 4,
     "forks": 0,
-    "pushed": "2026-12-30T20:29:05Z",
+    "pushed": "2026-12-30T23:54:46Z",
     "languages": [
       [
         "Rust",
@@ -10,42 +10,42 @@
       ]
     ],
     "release": {
-      "version": "v0.3.7",
-      "date": "2026-12-29T20:21:49Z",
-      "url": "https://github.com/Oxet-Team/oxet-task-manager/releases/tag/v0.3.7",
-      "downloads": 91,
+      "version": "v0.3.8",
+      "date": "2026-12-31T00:09:52Z",
+      "url": "https://github.com/Oxet-Team/oxet-task-manager/releases/tag/v0.3.8",
+      "downloads": 100,
       "notes": [
-        "16 colors for each theme: window, tabs, tables, menus, lines, texts, accent, selected row, high usage, status, and the graphs of CPU, RAM, disks, network and GPU.",
-        "Live preview: drag in the picker or type a code such as #e05a2b. All of Oxet shows it at once. Enter keeps it, and Esc goes back.",
-        "The rest follows: change only the window and the accent, and tabs, menus, lines and buttons match them. A bright window gets dark texts, also in the dark theme.",
-        "Warnings: Oxet tells you when a text or graph gets hard to read. The list of colors always keeps its usual colors, so you can find the way back."
+        "Pick what you export: each layout, color, keyboard shortcut, own command and setting has a check box.",
+        "Pick what you import: open a file, and Oxet shows what it brings next to what you have now. Take all of it, or only the parts you like.",
+        "Nothing is replaced by surprise: imported layouts are always new ones, and the list says when a shortcut takes the keys of another action.",
+        "One Undo takes back the whole import. Undo last import stays in Settings until you change one of those things yourself or close Oxet."
       ]
     },
     "commits": [
       {
+        "title": "chore: version 0.3.8",
+        "date": "2026-12-30T23:43:32Z",
+        "url": "https://github.com/Oxet-Team/oxet-task-manager/commit/f7340c7ff2af7d7d47c9cb0c9b5d7092818ed6f6"
+      },
+      {
+        "title": "feat(ui): pick what to export and import",
+        "date": "2026-12-30T18:39:27Z",
+        "url": "https://github.com/Oxet-Team/oxet-task-manager/commit/861244b2e2d9abd021926f04eb9394778af622b8"
+      },
+      {
+        "title": "feat(ui): share layouts as files",
+        "date": "2026-12-29T22:01:21Z",
+        "url": "https://github.com/Oxet-Team/oxet-task-manager/commit/002ac45ff1fca131f532a64d8065f52bf9f4e0dc"
+      },
+      {
+        "title": "fix: accept layouts with a setup only for the CPU or RAM",
+        "date": "2026-12-29T22:01:19Z",
+        "url": "https://github.com/Oxet-Team/oxet-task-manager/commit/3540d1b38d1c65440509b09910ca8ede8f4cafbd"
+      },
+      {
         "title": "chore: version 0.3.7",
         "date": "2026-12-29T19:51:20Z",
         "url": "https://github.com/Oxet-Team/oxet-task-manager/commit/b6e6d89fd19e1eb161f88905a7dd7e1c29c0300e"
-      },
-      {
-        "title": "feat(ui): choose Oxet's own colors in Settings",
-        "date": "2026-12-29T19:25:55Z",
-        "url": "https://github.com/Oxet-Team/oxet-task-manager/commit/4f4021b760d81e7796507f4149c5c27ae89b531f"
-      },
-      {
-        "title": "chore: version 0.3.6",
-        "date": "2026-12-29T18:08:05Z",
-        "url": "https://github.com/Oxet-Team/oxet-task-manager/commit/ab9b89354fc2c5c31dce41d09992b17e45ac7e67"
-      },
-      {
-        "title": "feat(ui): use an action on a program typed beside it",
-        "date": "2026-12-29T17:44:02Z",
-        "url": "https://github.com/Oxet-Team/oxet-task-manager/commit/983a744e4dc96e47a8423f87da1a268028d4198f"
-      },
-      {
-        "title": "feat(ui): add a Command center",
-        "date": "2026-12-29T15:51:25Z",
-        "url": "https://github.com/Oxet-Team/oxet-task-manager/commit/5284815b01e8a711c18a11c55921b9664c06539a"
       }
     ]
   },
@@ -56,15 +56,15 @@
     "languages": [
       [
         "TypeScript",
-        76
+        80
       ],
       [
         "CSS",
-        13
+        11
       ],
       [
         "Rust",
-        10
+        9
       ]
     ],
     "release": {
@@ -229,9 +229,9 @@
     ]
   },
   "HuhDept/WinRust": {
-    "stars": 20889,
-    "forks": 1276,
-    "pushed": "2026-12-30T22:16:05Z",
+    "stars": 21201,
+    "forks": 1305,
+    "pushed": "2026-12-31T05:07:02Z",
     "languages": [
       [
         "Rust",
@@ -246,7 +246,7 @@
       "version": "v0.9.1",
       "date": "2026-12-29T19:33:22Z",
       "url": "https://github.com/HuhDept/WinRust/releases/tag/v0.9.1",
-      "downloads": 1995466,
+      "downloads": 2061903,
       "notes": [
         "Programs started from the bar can open themselves again. This broke Steam, Firefox-based browsers and likely other programs.",
         "\"Run as administrator\" from the bar now always asks UAC.",
